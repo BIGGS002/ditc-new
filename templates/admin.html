@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Staff Portal — Dominion Impact Training College</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+    <!-- Toast notifications (same styles as the main site) -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" role="status"></div>
+
+    <!-- ---------------------------------------------------------- login -->
+    <main class="admin-login-wrap" id="loginView">
+        <form class="admin-card admin-login-card" id="loginForm" novalidate>
+            <h1>Staff Portal</h1>
+            <p class="admin-sub">Dominion Impact Training College — sign in to manage students, admissions, attendance, marks, fees, examinations and college content.</p>
+            <div class="admin-field">
+                <label for="adminEmail">Email address</label>
+                <input type="email" id="adminEmail" autocomplete="username" placeholder="you@ditc.ac.ke" required>
+            </div>
+            <div class="admin-field">
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword" autocomplete="current-password" placeholder="Your password" required>
+            </div>
+            <button type="submit" class="admin-btn admin-btn-primary admin-btn-block">Sign in</button>
+            <p class="admin-foot" style="margin-top: 0.9rem;"><a href="#" id="adminForgotLink">Forgot your password?</a></p>
+            <p class="admin-foot"><a href="/">← Back to the college website</a></p>
+        </form>
+    </main>
+
+    <!-- ----------------------------------------------- staff password reset -->
+    <main class="admin-login-wrap" id="resetView" hidden>
+        <form class="admin-card admin-login-card" id="adminResetForm" novalidate>
+            <h1>Reset Password</h1>
+            <p class="admin-sub">Enter your staff email and the full name on the account, then choose a new password. Any existing sessions will be signed out.</p>
+            <div class="admin-field">
+                <label for="resetStaffEmail">Email address</label>
+                <input type="email" id="resetStaffEmail" autocomplete="username" placeholder="you@ditc.ac.ke" required>
+            </div>
+            <div class="admin-field">
+                <label for="resetStaffName">Full name</label>
+                <input type="text" id="resetStaffName" autocomplete="name" placeholder="As registered by your system admin" required>
+            </div>
+            <div class="admin-field">
+                <label for="resetStaffPassword">New password</label>
+                <input type="password" id="resetStaffPassword" autocomplete="new-password" placeholder="At least 6 characters" required>
+            </div>
+            <div class="admin-field">
+                <label for="resetStaffConfirm">Confirm new password</label>
+                <input type="password" id="resetStaffConfirm" autocomplete="new-password" placeholder="Repeat the new password" required>
+            </div>
+            <button type="submit" class="admin-btn admin-btn-primary admin-btn-block" id="adminResetBtn">Reset password</button>
+            <p class="admin-foot"><a href="#" id="resetBackLogin">← Back to sign in</a></p>
+        </form>
+    </main>
+
+    <!-- -------------------------------------------------- portal shell -->
+    <div class="admin-shell" id="portalShell" hidden>
+
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <span class="admin-brand-mark" aria-hidden="true">D</span>
+                <div>
+                    <strong>DITC Staff</strong>
+                    <span>Portal</span>
+                </div>
+            </div>
+
+            <nav class="admin-nav" aria-label="Staff portal sections">
+                <button type="button" class="admin-nav-item is-active" data-nav="overview" aria-current="page">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    Overview
+                </button>
+                <button type="button" class="admin-nav-item" data-nav="students" data-permission="students:view">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                    Students
+                </button>
+                <button type="button" class="admin-nav-item" data-nav="admissions" data-permission="admissions:view">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+                    Admissions
+                </button>
+                <button type="button" class="admin-nav-item" data-nav="attendance" data-permission="attendance:view">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+                    Attendance
+                </button>
+                <button type="button" class="admin-nav-item" data-nav="marks" data-permission="grades:view">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+                    Marks &amp; Reports
+                </button>
+                <button type="button" class="admin-nav-item" data-nav="courses" data-permission="courses:view">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    Courses &amp; Units
+                </button>
+                <button type="button" class="admin-nav-item" data-nav="timetable" data-permission="timetable:view">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h3M13 14h3M8 18h3M13 18h3"/></svg>
+                    Timetable
+                </button>
+                <button type="button" class="admin-nav-item" data-nav="invigilation" data-permission="invigilation:view">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                    Invigilation
+                </button>
+                <button type="button" class="admin-nav-item" data-nav="fees" data-permission="fees:view">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+                    Fees &amp; Payments
+                </button>
+                <button type="button" class="admin-nav-item" data-nav="exams" data-permission="exams:view">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
+                    Examinations
+                </button>
+                <button type="button" class="admin-nav-item" data-nav="content" data-permission="content:manage">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9l4-4"/><path d="M10 7h8M10 11h8M10 15h5"/></svg>
+                    News &amp; Events
+                </button>
+            </nav>
+
+            <div class="admin-sidebar-foot">
+                <span class="admin-who" id="staffWho"></span>
+                <button type="button" class="admin-btn admin-btn-ghost" id="logoutBtn">Sign out</button>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+
+            <!-- ------------------------------------------------ overview -->
+            <main class="admin-view" id="overviewView" hidden>
+                <header class="admin-page-head">
+                    <div>
+                        <p class="admin-eyebrow" id="dashDate">&nbsp;</p>
+                        <h1>Dashboard</h1>
+                        <p class="admin-sub" id="dashGreeting">A live view of students, exams, results and enquiries.</p>
+                    </div>
+                    <div class="admin-page-actions">
+                        <button type="button" class="admin-btn" id="refreshDashBtn">Refresh</button>
+                        <button type="button" class="admin-btn admin-btn-primary" id="dashNewExamBtn" data-permission="exams:manage">+ New exam</button>
+                    </div>
+                </header>
+
+                <p class="admin-loading" id="dashLoading">Loading dashboard…</p>
+
+                <section class="admin-stats" aria-label="Key figures">
+                    <article class="admin-stat">
+                        <span class="admin-stat-label"><span class="admin-stat-dot dot-blue"></span>Students</span>
+                        <strong class="admin-stat-value" id="statStudents">—</strong>
+                        <span class="admin-stat-note" id="statStudentsNote">Loading…</span>
+                    </article>
+                    <article class="admin-stat">
+                        <span class="admin-stat-label"><span class="admin-stat-dot dot-orange"></span>Exams</span>
+                        <strong class="admin-stat-value" id="statExams">—</strong>
+                        <span class="admin-stat-note" id="statExamsNote">Loading…</span>
+                    </article>
+                    <article class="admin-stat">
+                        <span class="admin-stat-label"><span class="admin-stat-dot dot-violet"></span>Submissions</span>
+                        <strong class="admin-stat-value" id="statSubmissions">—</strong>
+                        <span class="admin-stat-note" id="statSubmissionsNote">Loading…</span>
+                    </article>
+                    <article class="admin-stat">
+                        <span class="admin-stat-label"><span class="admin-stat-dot dot-green"></span>Average score</span>
+                        <strong class="admin-stat-value" id="statAverage">—</strong>
+                        <span class="admin-stat-note" id="statAverageNote">Loading…</span>
+                    </article>
+                </section>
+
+                <section class="admin-stats admin-stats-mini" aria-label="Results and inbox">
+                    <article class="admin-stat">
+                        <span class="admin-stat-label">Pass rate</span>
+                        <strong class="admin-stat-value" id="statPassRate">—</strong>
+                        <span class="admin-stat-note" id="statPassRateNote">Loading…</span>
+                    </article>
+                    <article class="admin-stat">
+                        <span class="admin-stat-label">Applications</span>
+                        <strong class="admin-stat-value" id="statApplications">—</strong>
+                        <span class="admin-stat-note" id="statApplicationsNote">Loading…</span>
+                    </article>
+                    <article class="admin-stat">
+                        <span class="admin-stat-label">Event bookings</span>
+                        <strong class="admin-stat-value" id="statBookings">—</strong>
+                        <span class="admin-stat-note" id="statBookingsNote">Loading…</span>
+                    </article>
+                    <article class="admin-stat">
+                        <span class="admin-stat-label">Contact messages</span>
+                        <strong class="admin-stat-value" id="statMessages">—</strong>
+                        <span class="admin-stat-note" id="statMessagesNote">Loading…</span>
+                    </article>
+                </section>
+
+                <section class="admin-grid-2">
+                    <article class="admin-card">
+                        <div class="admin-card-head">
+                            <h2>Score distribution</h2>
+                            <span class="admin-hint" id="distNote">…</span>
+                        </div>
+                        <div class="admin-bars" id="scoreBars"></div>
+                    </article>
+                    <article class="admin-card">
+                        <div class="admin-card-head">
+                            <h2>Students by programme</h2>
+                            <span class="admin-hint" id="programmeNote">…</span>
+                        </div>
+                        <div class="admin-bars" id="programmeBars"></div>
+                    </article>
+                </section>
+
+                <section class="admin-grid-2">
+                    <article class="admin-card">
+                        <div class="admin-card-head">
+                            <h2>Upcoming exams</h2>
+                            <button type="button" class="admin-btn admin-btn-sm" id="dashViewExamsBtn" data-permission="exams:view">View all</button>
+                        </div>
+                        <ul class="admin-list" id="upcomingExams"></ul>
+                        <p class="admin-empty" id="upcomingEmpty" hidden>No upcoming exams are scheduled.</p>
+                    </article>
+                    <article class="admin-card">
+                        <div class="admin-card-head">
+                            <h2>Recent activity</h2>
+                        </div>
+                        <ul class="admin-feed" id="activityFeed"></ul>
+                        <p class="admin-empty" id="activityEmpty" hidden>Nothing has come in yet.</p>
+                    </article>
+                </section>
+
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>Recent submissions</h2>
+                        <span class="admin-hint">Graded on the server, newest first</span>
+                    </div>
+                    <div class="admin-table-scroll">
+                        <table class="admin-table" id="recentTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Student</th>
+                                    <th scope="col">Exam</th>
+                                    <th scope="col">Score</th>
+                                    <th scope="col">Result</th>
+                                    <th scope="col">Submitted</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentSubmissions"></tbody>
+                        </table>
+                    </div>
+                    <p class="admin-empty" id="recentEmpty" hidden>No exam submissions yet — results appear here as students sit exams.</p>
+                </section>
+
+                <section class="admin-grid-2">
+                    <article class="admin-card">
+                        <div class="admin-card-head">
+                            <h2>Exam status</h2>
+                            <span class="admin-hint" id="examStatusNote">…</span>
+                        </div>
+                        <ul class="admin-bars" id="examStatusList"></ul>
+                    </article>
+                    <article class="admin-card">
+                        <div class="admin-card-head">
+                            <h2>Content &amp; inbox</h2>
+                            <button type="button" class="admin-btn admin-btn-sm" id="dashContentBtn" data-permission="content:manage">Manage content</button>
+                        </div>
+                        <ul class="admin-list" id="contentSummary"></ul>
+                    </article>
+                </section>
+            </main>
+
+            <!-- ------------------------------------------------ students -->
+            <main class="admin-view" id="studentsView" hidden>
+                <header class="admin-topbar">
+                    <div>
+                        <h1>Students</h1>
+                        <p class="admin-sub">Admissions, Student IDs, programme and status — one register for the whole college.</p>
+                    </div>
+                    <div class="admin-topbar-actions">
+                        <button type="button" class="admin-btn admin-btn-primary" id="newStudentBtn" data-permission="students:manage">+ New student</button>
+                    </div>
+                </header>
+
+                <section class="admin-card" id="studentFormCard" hidden>
+                    <div class="admin-card-head">
+                        <h2 id="studentFormTitle">New student</h2>
+                        <button type="button" class="admin-btn admin-btn-sm" id="cancelStudentBtn">Cancel</button>
+                    </div>
+                    <form id="studentForm" class="admin-form-grid" novalidate>
+                        <input type="hidden" id="studentOriginalId">
+                        <div class="admin-field">
+                            <label for="stuId">Student ID</label>
+                            <input type="text" id="stuId" maxlength="20" placeholder="Leave blank to generate one">
+                            <span class="admin-hint">Editing an ID moves the student's marks, fees and attendance with it.</span>
+                        </div>
+                        <div class="admin-field">
+                            <label for="stuEnrollment">Enrollment date</label>
+                            <input type="date" id="stuEnrollment">
+                        </div>
+                        <div class="admin-field">
+                            <label for="stuFirst">First name</label>
+                            <input type="text" id="stuFirst" maxlength="60" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="stuLast">Last name</label>
+                            <input type="text" id="stuLast" maxlength="60" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="stuEmail">Email</label>
+                            <input type="email" id="stuEmail" maxlength="120" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="stuPhone">Phone</label>
+                            <input type="text" id="stuPhone" maxlength="30" placeholder="+254…">
+                        </div>
+                        <div class="admin-field">
+                            <label for="stuProgramme">Programme</label>
+                            <select id="stuProgramme">
+                                <option value="Theology">Theology</option>
+                                <option value="Business">Business</option>
+                                <option value="Leadership">Leadership</option>
+                                <option value="Technology">Technology</option>
+                                <option value="General">General</option>
+                                <option value="Health">Health</option>
+                                <option value="ICT">ICT</option>
+                            </select>
+                        </div>
+                        <div class="admin-field">
+                            <label for="stuLevel">Level</label>
+                            <select id="stuLevel">
+                                <option value="Year 1">Year 1</option>
+                                <option value="Year 2">Year 2</option>
+                                <option value="Year 3">Year 3</option>
+                                <option value="Year 4">Year 4</option>
+                            </select>
+                        </div>
+                        <div class="admin-field">
+                            <label for="stuStatus">Status</label>
+                            <select id="stuStatus">
+                                <option value="Active">Active</option>
+                                <option value="Graduated">Graduated</option>
+                                <option value="Suspended">Suspended</option>
+                                <option value="Withdrawn">Withdrawn</option>
+                            </select>
+                        </div>
+                        <div class="admin-field">
+                            <label for="stuPassword">Password</label>
+                            <input type="text" id="stuPassword" autocomplete="new-password" maxlength="72" placeholder="Leave blank to generate">
+                        </div>
+                        <div class="admin-form-actions admin-field-wide">
+                            <button type="submit" class="admin-btn admin-btn-primary" id="saveStudentBtn">Save student</button>
+                            <span class="admin-note" id="studentTempWrap" hidden>Initial password: <code id="studentTempPassword"></code> — shown once.</span>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>Student register</h2>
+                        <span class="admin-hint" id="studentCount"></span>
+                    </div>
+                    <div class="admin-filters">
+                        <div class="admin-field">
+                            <label for="studentSearch">Search</label>
+                            <input type="search" id="studentSearch" placeholder="Name, email or Student ID">
+                        </div>
+                        <div class="admin-field">
+                            <label for="studentProgrammeFilter">Programme</label>
+                            <select id="studentProgrammeFilter">
+                                <option value="">All programmes</option>
+                                <option value="Theology">Theology</option>
+                                <option value="Business">Business</option>
+                                <option value="Leadership">Leadership</option>
+                                <option value="Technology">Technology</option>
+                                <option value="General">General</option>
+                                <option value="Health">Health</option>
+                                <option value="ICT">ICT</option>
+                            </select>
+                        </div>
+                        <div class="admin-field">
+                            <label for="studentStatusFilter">Status</label>
+                            <select id="studentStatusFilter">
+                                <option value="">All statuses</option>
+                                <option value="Active">Active</option>
+                                <option value="Graduated">Graduated</option>
+                                <option value="Suspended">Suspended</option>
+                                <option value="Withdrawn">Withdrawn</option>
+                            </select>
+                        </div>
+                        <div class="admin-field admin-filter-action">
+                            <button type="button" class="admin-btn" id="refreshStudentsBtn">Refresh</button>
+                        </div>
+                    </div>
+                    <div class="admin-table-scroll">
+                        <table class="admin-table" id="studentsTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Student</th>
+                                    <th scope="col">Programme</th>
+                                    <th scope="col">Level</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Avg mark</th>
+                                    <th scope="col">Attendance</th>
+                                    <th scope="col">Fees due</th>
+                                    <th scope="col">ID issued</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="admin-empty" id="studentsEmpty" hidden>No students match. Add the first one with <strong>+ New student</strong>.</p>
+                </section>
+            </main>
+
+            <!-- ---------------------------------------------- admissions -->
+            <main class="admin-view" id="admissionsView" hidden>
+                <header class="admin-topbar">
+                    <div>
+                        <h1>Admissions</h1>
+                        <p class="admin-sub">Applications from the website. Review each one, then enrol the applicant to create their student account.</p>
+                    </div>
+                    <div class="admin-topbar-actions">
+                        <button type="button" class="admin-btn admin-btn-primary" id="newStudentFromAdmissionsBtn" data-permission="students:manage">+ New student</button>
+                    </div>
+                </header>
+
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>Applications</h2>
+                        <div class="admin-inline-controls">
+                            <label class="admin-hint" for="applicationStatusFilter">Show</label>
+                            <select id="applicationStatusFilter">
+                                <option value="">All applications</option>
+                                <option value="received">Received</option>
+                                <option value="reviewing">Reviewing</option>
+                                <option value="admitted">Admitted</option>
+                                <option value="enrolled">Enrolled</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                            <button type="button" class="admin-btn admin-btn-sm" id="refreshApplicationsBtn">Refresh</button>
+                        </div>
+                    </div>
+                    <div class="admin-table-scroll">
+                        <table class="admin-table" id="applicationsTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Applicant</th>
+                                    <th scope="col">Programme</th>
+                                    <th scope="col">Contact</th>
+                                    <th scope="col">Submitted</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="applicationsBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="admin-empty" id="applicationsEmpty" hidden>No applications yet.</p>
+                    <p class="admin-note" id="enrollNote" hidden></p>
+                </section>
+            </main>
+
+            <!-- ---------------------------------------------- attendance -->
+            <main class="admin-view" id="attendanceView" hidden>
+                <header class="admin-topbar">
+                    <div>
+                        <h1>Attendance</h1>
+                        <p class="admin-sub">Take a class register. Statuses save per student, course and date, and appear on the report card.</p>
+                    </div>
+                    <div class="admin-topbar-actions">
+                        <button type="button" class="admin-btn" id="printRegisterBtn">Print register</button>
+                    </div>
+                </header>
+
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>Class register</h2>
+                        <span class="admin-hint" id="attendanceSummary">Choose a course and date.</span>
+                    </div>
+                    <div class="admin-filters">
+                        <div class="admin-field">
+                            <label for="attCourse">Course code</label>
+                            <input type="text" id="attCourse" list="courseOptions" maxlength="20" placeholder="e.g. BUS101">
+                            <datalist id="courseOptions"></datalist>
+                        </div>
+                        <div class="admin-field">
+                            <label for="attDate">Session date</label>
+                            <input type="date" id="attDate">
+                        </div>
+                        <div class="admin-field">
+                            <label for="attProgramme">Programme</label>
+                            <select id="attProgramme">
+                                <option value="">All programmes</option>
+                                <option value="Theology">Theology</option>
+                                <option value="Business">Business</option>
+                                <option value="Leadership">Leadership</option>
+                                <option value="Technology">Technology</option>
+                                <option value="General">General</option>
+                                <option value="Health">Health</option>
+                                <option value="ICT">ICT</option>
+                            </select>
+                        </div>
+                        <div class="admin-field admin-filter-action">
+                            <button type="button" class="admin-btn" id="loadAttendanceBtn">Load register</button>
+                        </div>
+                    </div>
+                    <div class="admin-table-scroll">
+                        <table class="admin-table" id="attendanceTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Student</th>
+                                    <th scope="col">Programme</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Notes</th>
+                                    <th scope="col">Overall rate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="admin-empty" id="attendanceEmpty" hidden>Load a course to see the class list.</p>
+                    <div class="admin-form-actions">
+                        <button type="button" class="admin-btn admin-btn-primary" id="saveAttendanceBtn" data-permission="attendance:manage">Save register</button>
+                        <span class="admin-hint">Leaving a status blank removes that student's record for this session.</span>
+                    </div>
+                </section>
+            </main>
+
+            <!-- --------------------------------------- marks & reports -->
+            <main class="admin-view" id="marksView" hidden>
+                <header class="admin-topbar">
+                    <div>
+                        <h1>Marks &amp; reports</h1>
+                        <p class="admin-sub">Record continuous-assessment marks and print a full academic report card.</p>
+                    </div>
+                    <div class="admin-topbar-actions">
+                        <button type="button" class="admin-btn" id="printReportBtn">Print report card</button>
+                    </div>
+                </header>
+
+                <section class="admin-card">
+                    <div class="admin-filters">
+                        <div class="admin-field">
+                            <label for="marksStudent">Student</label>
+                            <select id="marksStudent"></select>
+                        </div>
+                        <div class="admin-field admin-filter-action">
+                            <button type="button" class="admin-btn" id="loadMarksBtn">Load marks</button>
+                        </div>
+                    </div>
+                    <p class="admin-hint" id="marksSummary">Choose a student to see their marks.</p>
+                </section>
+
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>Course marks</h2>
+                        <button type="button" class="admin-btn admin-btn-primary admin-btn-sm" id="newGradeBtn" data-permission="grades:enter">+ Add mark</button>
+                    </div>
+
+                    <form id="gradeForm" class="admin-form-grid" hidden novalidate>
+                        <input type="hidden" id="gradeId">
+                        <div class="admin-field">
+                            <label for="gradeCourse">Course code</label>
+                            <input type="text" id="gradeCourse" maxlength="20" placeholder="e.g. BUS101" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="gradeCourseName">Course name</label>
+                            <input type="text" id="gradeCourseName" maxlength="120" placeholder="e.g. Business Management" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="gradePercentage">Mark (%)</label>
+                            <input type="number" id="gradePercentage" min="0" max="100" step="1" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="gradeLetter">Grade</label>
+                            <select id="gradeLetter">
+                                <option value="">Automatic from the mark</option>
+                                <option value="A">A (70–100)</option>
+                                <option value="B">B (60–69)</option>
+                                <option value="C">C (50–59)</option>
+                                <option value="D">D (40–49)</option>
+                                <option value="E">E (below 40)</option>
+                            </select>
+                        </div>
+                        <div class="admin-form-actions admin-field-wide">
+                            <button type="submit" class="admin-btn admin-btn-primary" id="saveGradeBtn">Save mark</button>
+                            <button type="button" class="admin-btn" id="cancelGradeBtn">Cancel</button>
+                        </div>
+                    </form>
+
+                    <div class="admin-table-scroll">
+                        <table class="admin-table" id="gradesTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Course</th>
+                                    <th scope="col">Course name</th>
+                                    <th scope="col">Mark</th>
+                                    <th scope="col">Grade</th>
+                                    <th scope="col">Result</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gradesBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="admin-empty" id="gradesEmpty" hidden>No marks recorded for this student yet.</p>
+                </section>
+            </main>
+
+            <!-- ------------------------------------------- courses/units -->
+            <main class="admin-view" id="coursesView" hidden>
+                <header class="admin-topbar">
+                    <div>
+                        <h1>Courses &amp; units</h1>
+                        <p class="admin-sub">The course register. Class registers, the gradebook, timetables and exam rosters will reference these units by their code.</p>
+                    </div>
+                    <div class="admin-topbar-actions">
+                        <button type="button" class="admin-btn admin-btn-primary" id="newCourseBtn" data-permission="courses:manage">+ Add course</button>
+                    </div>
+                </header>
+
+                <section class="admin-card" id="courseFormCard" hidden>
+                    <div class="admin-card-head">
+                        <h2 id="courseFormTitle">New course</h2>
+                    </div>
+                    <form id="courseForm" class="admin-form-grid" novalidate>
+                        <input type="hidden" id="courseId">
+                        <div class="admin-field">
+                            <label for="courseCode">Course code</label>
+                            <input type="text" id="courseCode" maxlength="20" placeholder="e.g. BUS101" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="courseTitle">Course title</label>
+                            <input type="text" id="courseTitle" maxlength="160" placeholder="e.g. Business Management" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="courseProgramme">Programme</label>
+                            <input type="text" id="courseProgramme" maxlength="60" list="courseProgrammeOptions" placeholder="e.g. Business">
+                            <datalist id="courseProgrammeOptions">
+                                <option value="Theology"></option>
+                                <option value="Business"></option>
+                                <option value="Leadership"></option>
+                                <option value="Technology"></option>
+                                <option value="General"></option>
+                                <option value="Health"></option>
+                                <option value="ICT"></option>
+                            </datalist>
+                        </div>
+                        <div class="admin-field">
+                            <label for="courseLevel">Level</label>
+                            <input type="text" id="courseLevel" maxlength="40" placeholder="e.g. Year 1">
+                        </div>
+                        <div class="admin-field">
+                            <label for="courseSemester">Semester</label>
+                            <input type="text" id="courseSemester" maxlength="60" placeholder="e.g. 2026/2027 Semester 1">
+                        </div>
+                        <div class="admin-field">
+                            <label for="courseLecturer">Lecturer</label>
+                            <select id="courseLecturer">
+                                <option value="">Unassigned</option>
+                            </select>
+                        </div>
+                        <div class="admin-field">
+                            <label for="courseCredits">Credit hours</label>
+                            <input type="number" id="courseCredits" min="0" max="60" step="1" value="0">
+                        </div>
+                        <div class="admin-field">
+                            <label for="courseStatus">Status</label>
+                            <select id="courseStatus">
+                                <option value="active">Active</option>
+                                <option value="archived">Archived</option>
+                            </select>
+                        </div>
+                        <div class="admin-form-actions admin-field-wide">
+                            <button type="submit" class="admin-btn admin-btn-primary" id="saveCourseBtn">Save course</button>
+                            <button type="button" class="admin-btn" id="cancelCourseBtn">Cancel</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>Course register</h2>
+                        <span class="admin-hint" id="coursesSummary">Loading…</span>
+                    </div>
+                    <div class="admin-table-scroll">
+                        <table class="admin-table" id="coursesTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Code</th>
+                                    <th scope="col">Title</th>
+                                    <th scope="col">Programme</th>
+                                    <th scope="col">Level / semester</th>
+                                    <th scope="col">Lecturer</th>
+                                    <th scope="col">Credits</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coursesBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="admin-empty" id="coursesEmpty" hidden>No courses yet. Add the first unit to get started.</p>
+                </section>
+            </main>
+
+            <!-- --------------------------------------- timetable & halls -->
+            <main class="admin-view" id="timetableView" hidden>
+                <header class="admin-topbar">
+                    <div>
+                        <h1>Timetable &amp; lecture halls</h1>
+                        <p class="admin-sub">Allocate lecture halls and schedule each course's weekly classes.</p>
+                    </div>
+                    <div class="admin-topbar-actions">
+                        <button type="button" class="admin-btn" id="newHallBtn" data-permission="timetable:manage">+ Add hall</button>
+                        <button type="button" class="admin-btn admin-btn-primary" id="newSlotBtn" data-permission="timetable:manage">+ Add class</button>
+                    </div>
+                </header>
+
+                <section class="admin-card" id="hallFormCard" hidden>
+                    <div class="admin-card-head">
+                        <h2>New lecture hall</h2>
+                    </div>
+                    <form id="hallForm" class="admin-form-grid" novalidate>
+                        <div class="admin-field">
+                            <label for="hallName">Hall name</label>
+                            <input type="text" id="hallName" maxlength="80" placeholder="e.g. Main Hall" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="hallLocation">Location</label>
+                            <input type="text" id="hallLocation" maxlength="80" placeholder="e.g. Block B, ground floor">
+                        </div>
+                        <div class="admin-field">
+                            <label for="hallCapacity">Capacity</label>
+                            <input type="number" id="hallCapacity" min="0" max="10000" step="1" value="0">
+                        </div>
+                        <div class="admin-form-actions admin-field-wide">
+                            <button type="submit" class="admin-btn admin-btn-primary" id="saveHallBtn">Save hall</button>
+                            <button type="button" class="admin-btn" id="cancelHallBtn">Cancel</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>Lecture halls</h2>
+                        <span class="admin-hint" id="hallsSummary">Loading…</span>
+                    </div>
+                    <div class="admin-table-scroll">
+                        <table class="admin-table" id="hallsTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Hall</th>
+                                    <th scope="col">Location</th>
+                                    <th scope="col">Capacity</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hallsBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="admin-empty" id="hallsEmpty" hidden>No lecture halls yet. Add a hall before scheduling classes.</p>
+                </section>
+
+                <section class="admin-card" id="slotFormCard" hidden>
+                    <div class="admin-card-head">
+                        <h2>Add a class</h2>
+                    </div>
+                    <form id="slotForm" class="admin-form-grid" novalidate>
+                        <div class="admin-field">
+                            <label for="slotCourse">Course</label>
+                            <select id="slotCourse" required></select>
+                        </div>
+                        <div class="admin-field">
+                            <label for="slotHall">Lecture hall</label>
+                            <select id="slotHall">
+                                <option value="">Unallocated</option>
+                            </select>
+                        </div>
+                        <div class="admin-field">
+                            <label for="slotDay">Day</label>
+                            <select id="slotDay">
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                                <option value="Sunday">Sunday</option>
+                            </select>
+                        </div>
+                        <div class="admin-field">
+                            <label for="slotSemester">Semester</label>
+                            <input type="text" id="slotSemester" maxlength="60" placeholder="e.g. 2026/2027 Semester 1">
+                        </div>
+                        <div class="admin-field">
+                            <label for="slotStart">Starts</label>
+                            <input type="time" id="slotStart" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="slotEnd">Ends</label>
+                            <input type="time" id="slotEnd" required>
+                        </div>
+                        <div class="admin-form-actions admin-field-wide">
+                            <button type="submit" class="admin-btn admin-btn-primary" id="saveSlotBtn">Save class</button>
+                            <button type="button" class="admin-btn" id="cancelSlotBtn">Cancel</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>Class schedule</h2>
+                        <span class="admin-hint" id="timetableSummary">Loading…</span>
+                    </div>
+                    <div class="admin-table-scroll">
+                        <table class="admin-table" id="timetableTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Day</th>
+                                    <th scope="col">Time</th>
+                                    <th scope="col">Course</th>
+                                    <th scope="col">Hall</th>
+                                    <th scope="col">Semester</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="timetableBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="admin-empty" id="timetableEmpty" hidden>No classes scheduled yet.</p>
+                </section>
+            </main>
+
+            <!-- --------------------------------------- exam invigilation -->
+            <main class="admin-view" id="invigilationView" hidden>
+                <header class="admin-topbar">
+                    <div>
+                        <h1>Exam invigilation</h1>
+                        <p class="admin-sub">Assign staff to invigilate each examination and the hall they cover.</p>
+                    </div>
+                    <div class="admin-topbar-actions">
+                        <button type="button" class="admin-btn admin-btn-primary" id="newInvigilationBtn" data-permission="invigilation:manage">+ Assign invigilator</button>
+                    </div>
+                </header>
+
+                <section class="admin-card" id="invigilationFormCard" hidden>
+                    <div class="admin-card-head">
+                        <h2>Assign an invigilator</h2>
+                    </div>
+                    <form id="invigilationForm" class="admin-form-grid" novalidate>
+                        <div class="admin-field">
+                            <label for="invigilationExam">Examination</label>
+                            <select id="invigilationExam" required></select>
+                        </div>
+                        <div class="admin-field">
+                            <label for="invigilationStaff">Invigilator</label>
+                            <select id="invigilationStaff" required></select>
+                        </div>
+                        <div class="admin-field">
+                            <label for="invigilationHall">Hall</label>
+                            <select id="invigilationHall">
+                                <option value="">Unallocated</option>
+                            </select>
+                        </div>
+                        <div class="admin-form-actions admin-field-wide">
+                            <button type="submit" class="admin-btn admin-btn-primary" id="saveInvigilationBtn">Save assignment</button>
+                            <button type="button" class="admin-btn" id="cancelInvigilationBtn">Cancel</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>Invigilation roster</h2>
+                        <span class="admin-hint" id="invigilationSummary">Loading…</span>
+                    </div>
+                    <div class="admin-table-scroll">
+                        <table class="admin-table" id="invigilationTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Time</th>
+                                    <th scope="col">Examination</th>
+                                    <th scope="col">Hall</th>
+                                    <th scope="col">Invigilator</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invigilationBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="admin-empty" id="invigilationEmpty" hidden>No invigilators assigned yet.</p>
+                </section>
+            </main>
+
+            <!-- --------------------------------------- fees & payments -->
+            <main class="admin-view" id="feesView" hidden>
+                <header class="admin-topbar">
+                    <div>
+                        <h1>Fees &amp; payments</h1>
+                        <p class="admin-sub">Invoice students, record payments and keep every balance in one ledger.</p>
+                    </div>
+                    <div class="admin-topbar-actions">
+                        <button type="button" class="admin-btn" id="printStatementBtn">Print statement</button>
+                    </div>
+                </header>
+
+                <section class="admin-stats admin-stats-mini" aria-label="Fee totals">
+                    <article class="admin-stat">
+                        <span class="admin-stat-label">Invoices</span>
+                        <strong class="admin-stat-value" id="feeStatInvoices">—</strong>
+                        <span class="admin-stat-note">All fee records</span>
+                    </article>
+                    <article class="admin-stat">
+                        <span class="admin-stat-label">Billed</span>
+                        <strong class="admin-stat-value" id="feeStatBilled">—</strong>
+                        <span class="admin-stat-note">Excluding waived invoices</span>
+                    </article>
+                    <article class="admin-stat">
+                        <span class="admin-stat-label">Collected</span>
+                        <strong class="admin-stat-value" id="feeStatPaid">—</strong>
+                        <span class="admin-stat-note">Payments received</span>
+                    </article>
+                    <article class="admin-stat">
+                        <span class="admin-stat-label">Outstanding</span>
+                        <strong class="admin-stat-value" id="feeStatBalance">—</strong>
+                        <span class="admin-stat-note">Still to collect</span>
+                    </article>
+                </section>
+
+                <section class="admin-card" id="feeFormCard" hidden>
+                    <div class="admin-card-head">
+                        <h2 id="feeFormTitle">New invoice</h2>
+                        <button type="button" class="admin-btn admin-btn-sm" id="cancelFeeBtn">Cancel</button>
+                    </div>
+                    <form id="feeForm" class="admin-form-grid" novalidate>
+                        <input type="hidden" id="feeInvoiceId">
+                        <div class="admin-field">
+                            <label for="feeDescription">Fee / charge</label>
+                            <input type="text" id="feeDescription" maxlength="160" placeholder="e.g. Semester tuition" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="feeTerm">Term</label>
+                            <input type="text" id="feeTerm" maxlength="60" placeholder="e.g. Semester 1, 2026">
+                        </div>
+                        <div class="admin-field">
+                            <label for="feeAmount">Amount (KES)</label>
+                            <input type="number" id="feeAmount" min="1" step="0.01" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="feeDueDate">Due date</label>
+                            <input type="date" id="feeDueDate">
+                        </div>
+                        <div class="admin-field">
+                            <label for="feeStatus">Status</label>
+                            <select id="feeStatus">
+                                <option value="unpaid">Payable</option>
+                                <option value="waived">Waived — no payment due</option>
+                            </select>
+                        </div>
+                        <div class="admin-form-actions admin-field-wide">
+                            <button type="submit" class="admin-btn admin-btn-primary" id="saveFeeBtn">Save invoice</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="admin-card" id="paymentCard" hidden>
+                    <div class="admin-card-head">
+                        <h2 id="paymentInvoiceLabel">Record payment</h2>
+                        <button type="button" class="admin-btn admin-btn-sm" id="cancelPaymentBtn">Cancel</button>
+                    </div>
+                    <form id="paymentForm" class="admin-form-grid" novalidate>
+                        <input type="hidden" id="paymentInvoiceId">
+                        <div class="admin-field">
+                            <label for="paymentAmount">Amount (KES)</label>
+                            <input type="number" id="paymentAmount" min="0.01" step="0.01" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="paymentMethod">Method</label>
+                            <select id="paymentMethod">
+                                <option value="cash">Cash</option>
+                                <option value="mpesa">M-Pesa</option>
+                                <option value="bank">Bank transfer</option>
+                                <option value="cheque">Cheque</option>
+                                <option value="card">Card</option>
+                            </select>
+                        </div>
+                        <div class="admin-field">
+                            <label for="paymentReference">Reference</label>
+                            <input type="text" id="paymentReference" maxlength="60" placeholder="Receipt / transaction no.">
+                        </div>
+                        <div class="admin-field">
+                            <label for="paymentDate">Payment date</label>
+                            <input type="date" id="paymentDate">
+                        </div>
+                        <div class="admin-form-actions admin-field-wide">
+                            <button type="submit" class="admin-btn admin-btn-primary" id="savePaymentBtn">Record payment</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>Invoices</h2>
+                        <div class="admin-inline-controls">
+                            <select id="feeStudent"><option value="">All students</option></select>
+                            <button type="button" class="admin-btn admin-btn-primary admin-btn-sm" id="newInvoiceBtn" data-permission="fees:manage">+ New invoice</button>
+                        </div>
+                    </div>
+                    <div class="admin-table-scroll">
+                        <table class="admin-table" id="feesTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Student</th>
+                                    <th scope="col">Fee</th>
+                                    <th scope="col">Term</th>
+                                    <th scope="col">Amount</th>
+                                    <th scope="col">Paid</th>
+                                    <th scope="col">Balance</th>
+                                    <th scope="col">State</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="feesBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="admin-empty" id="feesEmpty" hidden>No invoices yet — create the first one with <strong>+ New invoice</strong>.</p>
+                </section>
+
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>Payments received</h2>
+                        <span class="admin-hint">Newest first</span>
+                    </div>
+                    <div class="admin-table-scroll">
+                        <table class="admin-table" id="receiptsTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Student</th>
+                                    <th scope="col">Fee</th>
+                                    <th scope="col">Amount</th>
+                                    <th scope="col">Method</th>
+                                    <th scope="col">Reference</th>
+                                    <th scope="col">Recorded by</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="receiptsBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="admin-empty" id="receiptsEmpty" hidden>No payments recorded yet.</p>
+                </section>
+            </main>
+
+            <!-- --------------------------------------------------- exams -->
+            <main class="admin-view" id="examsView" hidden>
+                <header class="admin-topbar">
+                    <div>
+                        <h1>Exams</h1>
+                        <p class="admin-sub">Changes are saved to the database and appear in the student portal right away.</p>
+                    </div>
+                    <div class="admin-topbar-actions">
+                        <button type="button" class="admin-btn admin-btn-primary" id="newExamBtn" data-permission="exams:manage">+ New exam</button>
+                    </div>
+                </header>
+
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>All exams</h2>
+                    </div>
+                    <div class="admin-table-scroll">
+                        <table class="admin-table" id="examsTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Course</th>
+                                    <th scope="col">Title</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Time</th>
+                                    <th scope="col">Min</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Questions</th>
+                                    <th scope="col">Submissions</th>
+                                    <th scope="col">Avg</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="examsBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="admin-empty" id="examsEmpty" hidden>No exams yet — create the first one with <strong>+ New exam</strong>.</p>
+                </section>
+            </main>
+
+            <!-- ------------------------------------------ news & events -->
+            <main class="admin-view" id="contentView" hidden>
+                <header class="admin-topbar">
+                    <div>
+                        <h1>News &amp; Events</h1>
+                        <p class="admin-sub">Published items appear straight away on the homepage. Drafts stay hidden from visitors.</p>
+                    </div>
+                </header>
+
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>News</h2>
+                        <button type="button" class="admin-btn admin-btn-primary" id="newNewsBtn" data-permission="content:manage">+ New post</button>
+                    </div>
+                    <form id="newsForm" class="admin-form-grid" hidden novalidate>
+                        <input type="hidden" id="newsId">
+                        <div class="admin-field admin-field-wide">
+                            <label for="newsTitle">Title</label>
+                            <input type="text" id="newsTitle" maxlength="160" placeholder="e.g., Semester Registration Open" required>
+                        </div>
+                        <div class="admin-field admin-field-wide">
+                            <label for="newsBody">Body</label>
+                            <textarea id="newsBody" rows="4" placeholder="What should visitors know?" required></textarea>
+                        </div>
+                        <div class="admin-field admin-field-wide">
+                            <label for="newsImage">Image URL (optional)</label>
+                            <input type="text" id="newsImage" placeholder="https://…">
+                        </div>
+                        <div class="admin-field">
+                            <label for="newsStatus">Visibility</label>
+                            <select id="newsStatus">
+                                <option value="published">Published — visible on the homepage</option>
+                                <option value="draft">Draft — hidden from visitors</option>
+                            </select>
+                        </div>
+                        <div class="admin-form-actions admin-field-wide">
+                            <button type="submit" class="admin-btn admin-btn-primary" id="saveNewsBtn">Save post</button>
+                            <button type="button" class="admin-btn" id="cancelNewsBtn">Cancel</button>
+                        </div>
+                    </form>
+                    <div class="admin-table-scroll">
+                        <table class="admin-table" id="newsTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Title</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Created</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="newsBodyRows"></tbody>
+                        </table>
+                    </div>
+                    <p class="admin-empty" id="newsEmpty" hidden>No news yet — create the first post with <strong>+ New post</strong>.</p>
+                </section>
+
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>Events</h2>
+                        <button type="button" class="admin-btn admin-btn-primary" id="newEventBtn" data-permission="content:manage">+ New event</button>
+                    </div>
+                    <form id="eventForm" class="admin-form-grid" hidden novalidate>
+                        <input type="hidden" id="eventId">
+                        <div class="admin-field admin-field-wide">
+                            <label for="eventTitle">Title</label>
+                            <input type="text" id="eventTitle" maxlength="160" placeholder="e.g., Open Day &amp; Campus Tour" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="eventDate">Date</label>
+                            <input type="date" id="eventDate" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="eventTime">Time (optional)</label>
+                            <input type="text" id="eventTime" maxlength="30" placeholder="e.g., 10:00 AM">
+                        </div>
+                        <div class="admin-field admin-field-wide">
+                            <label for="eventLocation">Location</label>
+                            <input type="text" id="eventLocation" maxlength="160" placeholder="e.g., DITC Main Campus, Kampala">
+                        </div>
+                        <div class="admin-field admin-field-wide">
+                            <label for="eventDescription">Description</label>
+                            <textarea id="eventDescription" rows="3" placeholder="What is this event about?"></textarea>
+                        </div>
+                        <div class="admin-field admin-field-wide">
+                            <label for="eventImage">Image URL (optional)</label>
+                            <input type="text" id="eventImage" placeholder="https://…">
+                        </div>
+                        <div class="admin-field">
+                            <label for="eventStatus">Visibility</label>
+                            <select id="eventStatus">
+                                <option value="published">Published — visible on the homepage</option>
+                                <option value="draft">Draft — hidden from visitors</option>
+                            </select>
+                        </div>
+                        <div class="admin-form-actions admin-field-wide">
+                            <button type="submit" class="admin-btn admin-btn-primary" id="saveEventBtn">Save event</button>
+                            <button type="button" class="admin-btn" id="cancelEventBtn">Cancel</button>
+                        </div>
+                    </form>
+                    <div class="admin-table-scroll">
+                        <table class="admin-table" id="eventsTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Title</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Location</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eventsBodyRows"></tbody>
+                        </table>
+                    </div>
+                    <p class="admin-empty" id="eventsEmpty" hidden>No events yet — create the first one with <strong>+ New event</strong>.</p>
+                </section>
+            </main>
+
+            <!-- -------------------------------------------------- editor -->
+            <main class="admin-view" id="editorView" hidden>
+                <header class="admin-topbar">
+                    <div>
+                        <h1 id="editorHeading">New exam</h1>
+                        <p class="admin-sub">Fill in the details below. Students only ever see the questions — never the answer key.</p>
+                    </div>
+                    <button type="button" class="admin-btn" id="backBtn">← Back to exams</button>
+                </header>
+
+                <section class="admin-card">
+                    <h2>Exam details</h2>
+                    <form id="examForm" class="admin-form-grid" novalidate>
+                        <div class="admin-field">
+                            <label for="examCourse">Course code</label>
+                            <input type="text" id="examCourse" placeholder="e.g., BUS101" maxlength="20" required>
+                        </div>
+                        <div class="admin-field admin-field-wide">
+                            <label for="examTitle">Exam title</label>
+                            <input type="text" id="examTitle" placeholder="e.g., Business Management Theory" maxlength="120" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="examDate">Date</label>
+                            <input type="date" id="examDate" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="examTime">Start time</label>
+                            <input type="text" id="examTime" placeholder="e.g., 09:00 AM" maxlength="30" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="examDuration">Duration (minutes)</label>
+                            <input type="number" id="examDuration" min="5" max="720" step="5" value="60" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="examStatus">Status</label>
+                            <select id="examStatus" required>
+                                <option value="available">Available — students can take it now</option>
+                                <option value="scheduled">Scheduled — listed but not open</option>
+                                <option value="completed">Completed — closed for new attempts</option>
+                            </select>
+                        </div>
+                        <div class="admin-form-actions admin-field-wide">
+                            <button type="submit" class="admin-btn admin-btn-primary" id="saveExamBtn">Save exam</button>
+                        </div>
+                    </form>
+                    <p class="admin-hint" id="createHint">Save the exam first, then add its questions below.</p>
+                </section>
+
+                <section class="admin-card" id="questionsCard" hidden>
+                    <div class="admin-card-head">
+                        <h2>Questions</h2>
+                        <span class="admin-hint" id="questionCount"></span>
+                    </div>
+
+                    <ol class="admin-q-list" id="questionsList"></ol>
+                    <p class="admin-empty" id="questionsEmpty" hidden>No questions yet — add the first one below.</p>
+
+                    <form id="questionForm" class="admin-q-form" novalidate>
+                        <div class="admin-field">
+                            <label for="qText">Question text</label>
+                            <textarea id="qText" rows="2" placeholder="e.g., What does SWOT stand for?" required></textarea>
+                        </div>
+                        <fieldset class="admin-options">
+                            <legend>Options — select the radio button next to the correct answer</legend>
+                            <div class="admin-option-row">
+                                <input type="radio" name="correctOption" id="opt0" value="0" checked aria-label="Mark option 1 as correct">
+                                <input type="text" id="opt0Text" placeholder="Option 1" maxlength="200" required>
+                            </div>
+                            <div class="admin-option-row">
+                                <input type="radio" name="correctOption" id="opt1" value="1" aria-label="Mark option 2 as correct">
+                                <input type="text" id="opt1Text" placeholder="Option 2" maxlength="200" required>
+                            </div>
+                            <div class="admin-option-row">
+                                <input type="radio" name="correctOption" id="opt2" value="2" aria-label="Mark option 3 as correct">
+                                <input type="text" id="opt2Text" placeholder="Option 3" maxlength="200" required>
+                            </div>
+                            <div class="admin-option-row">
+                                <input type="radio" name="correctOption" id="opt3" value="3" aria-label="Mark option 4 as correct">
+                                <input type="text" id="opt3Text" placeholder="Option 4" maxlength="200" required>
+                            </div>
+                        </fieldset>
+                        <div class="admin-form-actions">
+                            <button type="submit" class="admin-btn admin-btn-primary" id="saveQuestionBtn">Add question</button>
+                            <button type="button" class="admin-btn" id="cancelQuestionBtn" hidden>Cancel edit</button>
+                        </div>
+                    </form>
+                </section>
+            </main>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

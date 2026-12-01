@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Browser build of posthog-js, vendored into static/js/vendor (see README).",
+  "dependencies": {
+    "posthog-js": "1.445.3"
+  }
+}

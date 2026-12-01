@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>seed</title></head>
+<body>
+<script>
+    var q = new URLSearchParams(location.search);
+    if (!q.get('noconsent')) localStorage.setItem('ditc_analytics_consent', 'granted');
+    var token = q.get('token');
+    if (token) sessionStorage.setItem('ditc_token', token);
+
+    var f = document.createElement('iframe');
+    f.src = '/';
+    f.style.width = '1280px';
+    f.style.height = '1000px';
+    document.body.appendChild(f);
+    f.addEventListener('load', function () {
+        setTimeout(function () {
+            var d = f.contentDocument;
+            var w = f.contentWindow;
+            var info = {};
+            try {
+                var apply = d.getElementById('applyMobileLink');
+                if (apply) apply.click();
+                info.clicked = true;
+            } catch (e) { info.error = String(e); }
+            setTimeout(function () {
+                try {
+                    info.module = w.ditcAnalytics ? w.ditcAnalytics.isEnabled() : 'no-module';
+                    info.distinct = w.posthog && w.posthog.get_distinct_id ? w.posthog.get_distinct_id() : null;
+                } catch (e) { info.diagError = String(e); }
+                document.title = 'DIAG ' + JSON.stringify(info);
+            }, 2500);
+        }, 1200);
+    });
+</script>
+</body></html>

@@ -1,0 +1,149 @@
+
+== health ==
+  PASS  health endpoint 200
+
+== homepage ==
+  PASS  homepage 200
+  PASS  homepage renders nav
+  PASS  template uses static css
+  PASS  portal markup present
+  PASS  signup view present
+  PASS  tuition section exists
+  PASS  no leaked answer key in HTML
+  PASS  header Apply Now button present
+  PASS  mobile drawer has Apply Now
+  PASS  student reset view present
+  PASS  student forgot-password link present
+
+== auth guards ==
+  PASS  profile 401 when logged out
+  PASS  exams 401 when logged out
+  PASS  questions 401 when logged out
+
+== signup validation ==
+  PASS  signup rejects missing fields
+  PASS  signup rejects bad email
+  PASS  signup rejects short password
+  PASS  signup rejects mismatched passwords
+
+== signup ==
+  PASS  signup returns 201
+  PASS  signup returns a token
+  PASS  signup returns student object
+  PASS  duplicate student_id -> 409
+  PASS  duplicate email -> 409
+
+== login ==
+  PASS  wrong password -> 401
+  PASS  unknown id -> 401
+  PASS  correct login -> 200 + token
+  PASS  demo account removed -> 401
+  PASS  second signup 201
+
+== authenticated reads ==
+  PASS  profile 200 with token
+  PASS  profile returns name
+  PASS  profile returns enrolled programme
+  PASS  new student has no grades
+  PASS  new student has 'Account Created' history
+  PASS  second student has no grades
+  PASS  exams list 200
+  PASS  exam list hides answer key
+  PASS  an available exam with questions exists
+
+== exam flow ==
+  PASS  questions 200
+  PASS  questions returned
+  PASS  answer key NOT sent to client
+  PASS  exam submit 200
+  PASS  server graded the exam
+  PASS  submission reports total=10
+         -> score 1/10 = 10%
+  PASS  second submit blocked -> 409
+  PASS  exam now marked completed with score
+  PASS  other student can still open the exam
+
+== public forms ==
+  PASS  contact message 201
+  PASS  contact rejects bad email
+  PASS  application 201
+  PASS  application returns id + status
+  PASS  application rejects missing terms
+  PASS  event booking 201
+  PASS  booking rejects seats out of range
+
+== logout ==
+  PASS  logout 200
+  PASS  token rejected after logout
+
+== student password reset ==
+  PASS  reset rejects missing fields
+  PASS  reset rejects short password
+  PASS  reset rejects mismatched passwords
+  PASS  reset rejects unknown student -> 401
+  PASS  reset with correct identity 200
+  PASS  old password rejected after reset
+  PASS  new password signs in
+
+== admin console ==
+  PASS  admin page 200
+  PASS  admin page has staff login form
+  PASS  admin page has forgot-password link
+  PASS  admin page has staff reset view
+  PASS  admin page is noindex
+  PASS  admin exams 401 without token
+  PASS  bogus staff login -> 401
+  PASS  staff login works
+  PASS  staff login returns staff object
+  PASS  admin me returns role
+  PASS  student token rejected by admin API
+
+== admin exam CRUD ==
+  PASS  create exam 201
+  PASS  create exam returns id
+  PASS  create rejects empty title
+  PASS  create rejects bad status
+  PASS  create rejects bad date
+  PASS  add question 201
+  PASS  add second question 201
+  PASS  question rejects duplicate options
+  PASS  question rejects out-of-range answer
+  PASS  admin sees questions with answer key
+  PASS  dashboard shows new exam with stats
+  PASS  update exam 200
+  PASS  update rejects absurd duration
+  PASS  student list includes admin-created exam
+  PASS  student exam list hides answer key
+  PASS  student opens admin-created exam (2 questions)
+  PASS  answer key NOT sent to student
+  PASS  status flipped to available
+  PASS  student graded 100% against staff answer key
+  PASS  update question 200
+  PASS  edited question keeps new answer key
+  PASS  delete question 200
+  PASS  question count drops to 1
+  PASS  delete exam without id rejected
+  PASS  delete exam 200
+  PASS  deleted exam 404 for staff
+  PASS  deleted exam 404 for students
+  PASS  deleted exam gone from student list
+  PASS  staff logout 200
+  PASS  staff token rejected after logout
+
+== staff password reset ==
+  PASS  staff reset rejects missing fields
+  PASS  staff reset rejects short password
+  PASS  staff reset rejects mismatch
+  PASS  staff reset rejects unknown identity -> 401
+  PASS  staff reset rejects wrong name -> 401
+  PASS  staff reset with correct identity 200
+  PASS  old staff password rejected after reset
+  PASS  new staff password signs in
+  PASS  staff can log out after reset
+  PASS  staff password restored for re-runs
+  PASS  restored staff password signs in
+  PASS  final staff logout 200
+
+============================================================
+PASSED: 116   FAILED: 0
+============================================================

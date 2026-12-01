@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dominion Impact Training College — quality theological and professional education in Kenya, Uganda and beyond. Knowledge is Freedom.">
+    <meta name="theme-color" content="#0a1628">
+    <title>Dominion Impact Training College — Knowledge is Freedom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+<body>
+
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- Toast notifications -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" role="status"></div>
+
+    <!-- Navigation -->
+    <nav aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="#" class="logo" aria-label="Dominion Impact Training College — home">
+                <img src="/static/img/logo.jpeg" alt="" width="50" height="50">
+                <div class="logo-text">Dominion Impact<br><span>Training College</span></div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#programmes">Programmes</a></li>
+                <li><a href="#campuses">Campuses</a></li>
+                <li><a href="#team">Leadership</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#tuition">Tuition</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="nav-portal-link" id="portalNavLink">Student Portal</a></li>
+                <li><a href="/admin" class="nav-admin-link" title="Staff exam admin">Admin</a></li>
+                <li><a href="#" id="searchNavLink" aria-label="Search this website">Search</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="apply-button" onclick="openApplicationModal()">Apply Now</button>
+                <a href="#contact" class="cta-button">Enroll Now</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+        </div>
+        <!-- Mobile Menu Drawer -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#about">About</a>
+            <a href="#programmes">Programmes</a>
+            <a href="#campuses">Campuses</a>
+            <a href="#team">Leadership</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#tuition">Tuition</a>
+            <a href="#resources">Resources</a>
+            <a href="#contact">Contact</a>
+            <a href="#" id="portalMobileLink">Student Portal</a>
+            <a href="/admin">Admin</a>
+            <a href="#" id="searchMobileLink">Search</a>
+            <a href="#" id="applyMobileLink">Apply Now</a>
+            <a href="#contact" class="cta-button">Enroll Now</a>
+        </div>
+    </nav>
+
+    <!-- Intake Announcement Banner -->
+    <div class="intake-banner" role="note">
+        <span>📢 May intake is open — online and physical classes available.</span>
+        <a href="#contact">Reserve your place →</a>
+    </div>
+
+    <main id="main">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <p class="hero-tagline">Knowledge is Freedom</p>
+                <h1>Empowering Lives Through <span class="highlight">Quality Education</span></h1>
+                <p class="hero-desc">Dominion Impact Training College is committed to producing competent professionals, transformational leaders, ministers of the Gospel, entrepreneurs, and community change makers through quality education and practical training.</p>
+                <div class="hero-buttons">
+                    <a href="#programmes" class="btn btn-primary">Explore Programmes</a>
+                    <a href="#contact" class="btn btn-outline">Apply Now</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><div class="stat-number" data-count="4">4+</div><div class="stat-label">Campuses</div></div>
+                    <div class="stat"><div class="stat-number" data-count="15">15+</div><div class="stat-label">Programmes</div></div>
+                    <div class="stat"><div class="stat-number" data-count="5">5</div><div class="stat-label">Countries</div></div>
+                    <div class="stat"><div class="stat-number" data-count="8">8+</div><div class="stat-label">Study Modes</div></div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="motto-badge"><span>Motto</span><strong>Knowledge is Freedom</strong></div>
+                <img src="/static/img/banner.jpeg" alt="Students of Dominion Impact Training College" width="600" height="450" fetchpriority="high">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-header fade-in">
+            <p class="section-label">Who We Are</p>
+            <h2 class="section-title">Our Foundation</h2>
+            <p class="section-subtitle">Building a legacy of academic excellence and spiritual transformation across Africa.</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card fade-in">
+                <h3>Our Vision</h3>
+                <p>Dominion Impact Training College Established in 2023 under the visionary leadership of Professor Dr. Austin Darwin, Dominion Impact Training College stands as a beacon of accessible, high-calibre education, bridging opportunity and impact across Kenya and the East African region. What began in the modest halls of Askwano House has since evolved into a thriving hub at Pinnacle Estate along Moi Avenue, Bungoma—a testament to our unwavering commitment to growth, relevance, and reach. Our philosophy is rooted in the holistic formation of individuals, weaving together professional expertise, leadership acumen, Christian ethics, and real-world competence across disciplines such as Theology, Business, Health, ICT, and Community Development. More than a training institution, we are a launchpad for purpose-driven leaders—men and women equipped not merely to succeed, but to serve, innovate, and catalyse lasting transformation in their spheres of influence. At Dominion Impact, education is not an endpoint; it is the beginning of a legacy.</p>
+            </div>
+            <div class="about-card fade-in">
+                <h3>Our Mission</h3>
+                <p>To advance Christ's sphere of life by training, engaging and equipping servant leaders. We are dedicated to nurturing competent professionals who will drive change in every sphere of society.</p>
+            </div>
+            <div class="about-card fade-in">
+                <h3>Core Values</h3>
+                <p>These principles guide everything we do:</p>
+                <div class="values-list">
+                    <div class="value-item">Integrity</div>
+                    <div class="value-item">Inclusivity</div>
+                    <div class="value-item">Academic Excellence</div>
+                    <div class="value-item">Community Impact</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Graduation Spotlight -->
+    <section class="spotlight">
+        <div class="spotlight-grid">
+            <div>
+                <p class="section-label" style="color: var(--gold);">Proof in the People</p>
+                <h2>When one person graduates, a whole circle moves forward.</h2>
+                <p>Our graduation days are not staged photo opportunities. They are family events: classmates, children, mentors and neighbours witnessing a new beginning.</p>
+                <a href="#gallery" class="btn btn-primary">See the Gallery</a>
+            </div>
+            <div>
+                <div class="spotlight-media">
+                    <video controls playsinline preload="metadata" width="100%" height="auto" style="background: #000; border-radius: 8px;" aria-label="Graduation ceremony video">
+                        <source src="https://www.youtube.com/watch?v=9AqXwAIkiik" type="video/mp4">
+                        <source src="https://www.youtube.com/watch?v=9AqXwAIkiik" type="video/webm">
+                        <p>Your browser does not support the video tag. Please <a href="https://www.youtube.com/watch?v=9AqXwAIkiik" target="_blank">view the video</a> instead.</p>
+                    </video>
+                </div>
+                <div class="spotlight-quote">"We give the best Quality."</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programmes Section -->
+    <section id="programmes">
+        <div class="section-header fade-in">
+            <p class="section-label">Academic Offerings</p>
+            <h2 class="section-title">Our Programmes</h2>
+            <p class="section-subtitle">Comprehensive courses designed to equip you for impact in ministry, business, and community development.</p>
+        </div>
+        <div class="programmes-grid">
+            <div class="programme-category theological fade-in">
+                <div class="programme-header">Theological Courses</div>
+                <ul class="programme-list">
+                    <li>Christian Ministry</li><li>Theology</li><li>Chaplaincy</li>
+                    <li>Biblical Studies</li><li>Church Leadership</li><li>Missions</li><li>Pastoral Ministry</li>
+                </ul>
+            </div>
+            <div class="programme-category secular fade-in">
+                <div class="programme-header">Other Courses</div>
+                <ul class="programme-list">
+                    <li>Business Management</li><li>Community Development</li><li>Leadership &amp; Governance</li>
+                    <li>Information Communication Technology (ICT)</li><li>Sales &amp; Marketing</li>
+                    <li>Community Health</li><li>Counselling Psychology</li><li>Project Management</li>
+                    <li>Entrepreneurship</li><li>Hairdressing &amp; Beauty Therapy</li>
+                    <li>Social Work &amp; Community Development</li><li>Public Speaking</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modes of Study -->
+    <section class="modes">
+        <div class="section-header fade-in">
+            <p class="section-label">Flexible Learning</p>
+            <h2 class="section-title">Modes of Study</h2>
+            <p class="section-subtitle">We offer flexible learning options to suit every learner's schedule and location.</p>
+        </div>
+        <div class="modes-grid">
+            <div class="mode-card fade-in"><div class="mode-icon">🏣</div><h4>On-Campus</h4></div>
+            <div class="mode-card fade-in"><div class="mode-icon">🖥️</div><h4>Online Learning</h4></div>
+            <div class="mode-card fade-in"><div class="mode-icon">🧾</div><h4>Weekend Classes</h4></div>
+            <div class="mode-card fade-in"><div class="mode-icon">✉️</div><h4>Distance Learning</h4></div>
+            <div class="mode-card fade-in"><div class="mode-icon">🧑‍🎄</div><h4>Holiday Programmes</h4></div>
+            <div class="mode-card fade-in"><div class="mode-icon">🔗</div><h4>Integrated Programmes</h4></div>
+        </div>
+    </section>
+
+    <!-- Campuses Section -->
+    <section id="campuses">
+        <div class="section-header fade-in">
+            <p class="section-label">Our Locations</p>
+            <h2 class="section-title">Campuses</h2>
+            <p class="section-subtitle">Expanding access to quality education across East Africa.</p>
+        </div>
+        <div class="campuses-grid">
+            <div class="campus-main fade-in">
+                <img src="/static/img/staff-photos.jpeg" alt="Main campus staff at Bungoma" loading="lazy" width="200" height="200">
+                <div>
+                    <h3>Main Campus</h3>
+                    <p><strong>Bungoma Town, Western Kenya</strong></p>
+                    <p style="margin-top: 0.5rem;">Askawano House, Bungoma Town, Western Kenya. P.O. Box 906 Bungoma.</p>
+                    <p style="margin-top: 0.5rem; color: var(--gold);">📞 +254 706 910 224 / +254 747 910 224</p>
+                </div>
+            </div>
+            <div class="campus-card fade-in"><h3>🇺🇬 Mbarara City, Uganda</h3><p>Our Uganda satellite campus bringing quality education to East African communities.</p></div>
+            <div class="campus-card fade-in"><h3>🇰🇪 Kitengela Town, Kajiado County</h3><p>Conveniently located behind Tosha Petrol Station, serving the Nairobi metropolitan area.</p></div>
+            <div class="campus-card fade-in"><h3>🇰🇪 Sabaki, Machakos County</h3><p>Located next to Bakita School, providing accessible education for Machakos residents.</p></div>
+        </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="team" id="team">
+        <div class="section-header fade-in">
+            <p class="section-label">Our People</p>
+            <h2 class="section-title">Leadership &amp; Staff</h2>
+            <p class="section-subtitle">Meet the dedicated team driving our mission across Africa.</p>
+        </div>
+        <div class="team-grid">
+            <div class="team-card fade-in"><img src="/static/img/austin-darwin.jpeg" alt="Dr. Austin Darwin, Founder Chancellor and International Director" loading="lazy" width="260" height="280"><div class="team-info"><h3>DR. AUSTIN DARWIN</h3><p class="role">FOUNDER CHANCELLOR AND INTERNATIONAL DIRECTOR</p><p class="country">🇰🇪 Kenya</p></div></div>
+            <div class="team-card fade-in"><img src="/static/img/staff-member-1.jpg" alt="Precious Lorato Mpenya, National Director Botswana" loading="lazy" width="260" height="280"><div class="team-info"><h3>Precious Lorato Mpenya</h3><p class="role">National Director Botswana</p><p class="country">🇧🇼 Botswana</p></div></div>
+            <div class="team-card fade-in"><img src="/static/img/staff-member.jpg" alt="Cynthia Marufu, Zimbabwe National Director" loading="lazy" width="260" height="280"><div class="team-info"><h3>Cynthia Marufu</h3><p class="role">Zimbabwe National Director</p><p class="country">🇿🇼 Zimbabwe</p></div></div>
+            <div class="team-card fade-in"><img src="/static/img/ken-ndubi.jpeg" alt="Apostle Dr Kenneth Keroro Ndubi, College Chaplain" loading="lazy" width="260" height="280"><div class="team-info"><h3>Apostle Dr Kenneth Keroro Ndubi</h3><p class="role">College Chaplain</p><p class="country">🇰🇪 Kenya</p></div></div>
+            <div class="team-card fade-in"><img src="/static/img/alex-mwavura.jpeg" alt="Dr Ambassador Alex Mwavura, International Coordinator" loading="lazy" width="260" height="280"><div class="team-info"><h3>Dr Ambassador Alex Mavura</h3><p class="role">International Coordinator</p><p class="country">Leadership Team</p></div></div>
+            <div class="team-card fade-in"><img src="/static/img/dan-nyasende.jpeg" alt="Dr Dan Nyasende, Senate Chairperson" loading="lazy" width="260" height="280"><div class="team-info"><h3>Dr Dan Nyasende</h3><p class="role">Senate Chairperson</p><p class="country">Leadership Team</p></div></div>
+            <div class="team-card fade-in"><img src="/static/img/staff-member-3.png" alt="Dr Goodwell Katuta, South Africa National Director" loading="lazy" width="260" height="280"><div class="team-info"><h3>Dr Goodwell Katuta</h3><p class="role">South Africa National Director</p><p class="country">🇿🇼 Zimbabwe</p></div></div>
+            <div class="team-card fade-in"><img src="/static/img/vitalis-wanyama.jpeg" alt="Mr Vitalis Wanyama, staff member" loading="lazy" width="260" height="280"><div class="team-info"><h3>Mr Vitalis Wanyama</h3><p class="role">Vice chancelor</p><p class="country">🇰🇪 Kenya</p></div></div>
+            <div class="team-card fade-in"><img src="/static/img/moses-wafula.jpeg" alt="Moses Wafula, Bungoma County Coordinator" loading="lazy" width="260" height="280"><div class="team-info"><h3>Moses Wafula</h3><p class="role">Bungoma County Coordinator</p><p class="country">🇰🇪 Kenya</p></div></div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="section-header fade-in">
+            <p class="section-label">Moments</p>
+            <h2 class="section-title">Graduation &amp; Events Gallery</h2>
+            <p class="section-subtitle">Celebrating milestones and achievements of our students.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item wide fade-in"><img src="/static/img/graduation-4.jpeg" alt="Graduation ceremony group photo" loading="lazy" width="800" height="600"><div class="gallery-overlay">Graduation Ceremony 2026</div></div>
+            <div class="gallery-item fade-in"><img src="/static/img/graduation.jpeg" alt="Graduates group photo, Class of 2026" loading="lazy" width="400" height="300"><div class="gallery-overlay">Class of 2026</div></div>
+            <div class="gallery-item fade-in"><img src="/static/img/graduation.jpeg" alt="Graduation award ceremony" loading="lazy" width="400" height="300"><div class="gallery-overlay">Award Ceremony</div></div>
+            <div class="gallery-item wide fade-in"><img src="/static/img/graduation-4.jpeg" alt="May intake flyer" loading="lazy" width="800" height="600"><div class="gallery-overlay">May Intake - Ongoing</div></div>
+            <div class="gallery-item fade-in"><img src="/static/img/flyers.jpeg" alt="College programmes overview flyer" loading="lazy" width="400" height="300"><div class="gallery-overlay">Programmes Overview</div></div>
+            <div class="gallery-item fade-in"><img src="/static/img/staff-photos.jpeg" alt="Application form sample" loading="lazy" width="400" height="300"><div class="gallery-overlay">Application Process</div></div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events Section -->
+    <section class="events" id="events">
+        <div class="section-header fade-in">
+            <p class="section-label">Hear From Our Community</p>
+            <h2 class="section-title">Upcoming Events</h2>
+            <p class="section-subtitle">Join us for seminars, workshops, and community gatherings.</p>
+        </div>
+        <div class="events-grid fade-in" id="eventsGrid">
+            <!-- Filled from /api/events so staff edits in /admin show up here. -->
+            <p class="news-empty">No upcoming events right now — check back soon.</p>
+        </div>
+    </section>
+
+    <!-- News -->
+    <section class="news-section" id="news">
+        <div class="section-header fade-in">
+            <p class="section-label">Stay Informed</p>
+            <h2 class="section-title">Latest News</h2>
+            <p class="section-subtitle">Announcements and updates from across the college.</p>
+        </div>
+        <div class="news-grid fade-in" id="newsGrid">
+            <p class="news-empty" id="newsEmpty">No news posted yet — check back soon.</p>
+        </div>
+    </section>
+
+    <!-- Affiliations -->
+    <section class="affiliations">
+        <div class="section-header fade-in">
+            <p class="section-label">Recognition</p>
+            <h2 class="section-title">Legality &amp; International Affiliation</h2>
+            <p class="section-subtitle">Registered and operating in compliance with recognized educational frameworks.</p>
+        </div>
+        <div class="affiliations-grid">
+            <div class="affiliation-card fade-in"><div class="badge">🇰🇪</div><h3>Registered in Kenya</h3><p>Registered with TVETA and programmes benchmarked by CDACC, the higher education standards body in Kenya.</p></div>
+            <div class="affiliation-card fade-in"><div class="badge">🇬🇭</div><h3>Webbic University, Ghana</h3><p>International Academic Affiliation, Certification, Academic Collaboration &amp; Global Recognition.</p></div>
+            <div class="affiliation-card fade-in"><div class="badge">🇺🇬</div><h3>Bendecida Christian College</h3><p>Academic and Ministerial Partnership with Bendecida Christian College International, Uganda.</p></div>
+            <div class="affiliation-card fade-in"><div class="badge">DRC</div><h3>DRC  College</h3><p>Academic Partnership with Dominion impact college, DRC Congo</p></div>
+        </div>
+    </section>
+
+    <!-- Tuition -->
+    <section id="tuition">
+        <div class="section-header fade-in">
+            <p class="section-label">Fees &amp; Funding</p>
+            <h2 class="section-title">Tuition</h2>
+            <p class="section-subtitle">Transparent fees across every programme and mode of study.</p>
+        </div>
+        <div class="tuition-wrap fade-in">
+            <div class="tuition-table">
+                <div class="tuition-row header">
+                    <span>Programme</span><span>Duration</span><span>Per Semester</span><span>Mode of Study</span>
+                </div>
+                <div class="tuition-row">
+                    <span>Certificate Programmes</span><span>1 Year</span>
+                    <span class="fee">KES 18,000</span><span>On-Campus / Online</span>
+                </div>
+                <div class="tuition-row">
+                    <span>Diploma Programmes</span><span>2 Years</span>
+                    <span class="fee">KES 24,000</span><span>On-Campus / Online</span>
+                </div>
+                <div class="tuition-row">
+                    <span>Theological Courses</span><span>1–2 Years</span>
+                    <span class="fee">KES 15,000</span><span>Weekend / Distance</span>
+                </div>
+                <div class="tuition-row">
+                    <span>Professional Development</span><span>6 Months</span>
+                    <span class="fee">KES 12,000</span><span>Holiday / Online</span>
+                </div>
+            </div>
+            <p class="tuition-note">
+                <strong>Note:</strong> Fees are quoted per semester and may vary by campus and mode of study.
+                Registration, examination and materials fees are charged separately.
+                For a personalised fee estimate or to arrange an installment plan,
+                <a href="#contact">contact our Admissions office</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header fade-in">
+            <p class="section-label">Get in Touch</p>
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-subtitle">Ready to transform your future? Reach out to us today.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info fade-in">
+                <h3>Head Office</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div><strong>Address</strong><p>Askawano House, Bungoma Town<br>Western Kenya, P.O. Box 906 Bungoma</p></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div><strong>Phone</strong><p><a href="tel:+254706910224">+254 706 910 224</a><br><a href="tel:+254747910224">+254 747 910 224</a></p></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div><strong>Email</strong><p><a href="mailto:info@dominionimpactcollege.ac.ke">info@dominionimpactcollege.ac.ke</a><br><a href="mailto:academic@dominioninstitute.ac.ke">academic@dominioninstitute.ac.ke</a></p></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🌐</div>
+                    <div><strong>Website</strong><p><a href="https://www.dominionimpactcollege.ac.ke" target="_blank" rel="noopener noreferrer">www.dominionimpactcollege.ac.ke</a></p></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div><strong>Social Media</strong><p>@dominionimpactcollege</p></div>
+                </div>
+            </div>
+            <div class="contact-form fade-in">
+                <h3 style="color: var(--navy); margin-bottom: 1.5rem;">Send Us a Message</h3>
+                <form id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="contactName">Full Name</label>
+                        <input type="text" id="contactName" name="name" placeholder="Your full name" autocomplete="name" required>
+                        <p class="form-error">Please enter your full name.</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email Address</label>
+                        <input type="email" id="contactEmail" name="email" placeholder="your@email.com" autocomplete="email" required>
+                        <p class="form-error">Please enter a valid email address.</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPhone">Phone Number</label>
+                        <input type="tel" id="contactPhone" name="phone" placeholder="+254..." autocomplete="tel">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactProgramme">Programme of Interest</label>
+                        <select id="contactProgramme" name="programme">
+                            <option value="">Select a programme...</option>
+                            <option>Christian Ministry</option><option>Theology</option>
+                            <option>Business Management</option><option>ICT</option>
+                            <option>Counselling Psychology</option><option>Community Health</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" name="message" placeholder="How can we help you?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    <p style="font-size: 0.8rem; color: var(--gray); margin-top: 0.8rem;">Your details are used only to respond to your enquiry and are never shared with third parties.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="resources-section">
+        <div class="resources-container">
+            <div class="resources-header">
+                <h2>Learning Resources</h2>
+                <p>Access our comprehensive collection of course materials, admissions documents, and educational resources to support your academic journey.</p>
+            </div>
+
+            <div class="resources-grid">
+                <!-- Courses Category -->
+                <div class="resource-category">
+                    <h3>📚 Course Materials</h3>
+                    <p>Comprehensive course syllabi, lecture notes, and study materials for all programmes.</p>
+                    <div class="pdf-list">
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Certificate Programme Syllabus</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('certificates-syllabus.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Diploma Programme Syllabus</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('diploma-syllabus.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Theology Courses Overview</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('theology-overview.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Professional Development Modules</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('professional-modules.pdf')">Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admissions Category -->
+                <div class="resource-category">
+                    <h3>🎓 Admissions</h3>
+                    <p>Admission requirements, application forms, and enrollment procedures.</p>
+                    <div class="pdf-list">
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Admission Requirements</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('admission-requirements.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Application Form</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('application-form.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Admission Checklist</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('admission-checklist.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Programme Prospectus</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('prospectus.pdf')">Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Policies & Guidelines Category -->
+                <div class="resource-category">
+                    <h3>📋 Policies & Guidelines</h3>
+                    <p>Academic policies, student handbook, and institutional guidelines.</p>
+                    <div class="pdf-list">
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Student Handbook</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('student-handbook.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Academic Policies</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('academic-policies.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Conduct & Discipline Code</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('conduct-code.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Examination Regulations</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('exam-regulations.pdf')">Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial & Registration Category -->
+                <div class="resource-category">
+                    <h3>💰 Financial & Registration</h3>
+                    <p>Tuition fees, payment plans, and registration information.</p>
+                    <div class="pdf-list">
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Tuition Fee Schedule</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('tuition-fees.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Payment Plans & Options</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('payment-plans.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Registration Form</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('registration-form.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Scholarship Opportunities</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('scholarships.pdf')">Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Services Category -->
+                <div class="resource-category">
+                    <h3>🤝 Student Services</h3>
+                    <p>Career services, counseling resources, and student support information.</p>
+                    <div class="pdf-list">
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Career Services Guide</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('career-services.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Student Support Services</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('support-services.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Alumni Network Information</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('alumni-network.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Mental Health & Wellness Resources</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('wellness-resources.pdf')">Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campus Life Category -->
+                <div class="resource-category">
+                    <h3>🏫 Campus Life</h3>
+                    <p>Campus facilities, clubs, activities, and residential information.</p>
+                    <div class="pdf-list">
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Campus Facilities Guide</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('campus-facilities.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Student Clubs & Organizations</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('clubs-organizations.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Hostel & Accommodation Info</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('accommodation.pdf')">Download</button>
+                        </div>
+                        <div class="pdf-item">
+                            <span class="pdf-item-name">Campus Events Calendar</span>
+                            <button class="pdf-download-btn" onclick="downloadResource('events-calendar.pdf')">Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resources-note">
+                <strong>Note:</strong> All resources are in PDF format. For technical assistance or to request materials in alternative formats, please contact our Student Services office at <a href="mailto:studentservices@ditc.ac.ke" style="color: var(--gold); text-decoration: underline;">studentservices@ditc.ac.ke</a>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="/static/img/logo.jpeg" alt="Dominion Impact Training College logo" loading="lazy" width="60" height="60">
+                <p>Dominion Impact Training College is committed to producing competent professionals, transformational leaders, and community change-makers.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li><li><a href="#programmes">Programmes</a></li>
+                    <li><a href="#campuses">Campuses</a></li><li><a href="#tuition">Tuition</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#contact">Application</a></li>
+                    <li><a href="#" id="portalFooterLink">Student Portal</a></li>
+                    <li><a href="#tuition">Fees</a></li>
+                    <li><a href="#contact">Admissions</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#contact">Privacy Enquiries</a></li>
+                    <li><a href="#contact">Terms of Service</a></li>
+                    <li><a href="#tuition">Accreditation</a></li>
+                    <li><a href="#" id="analyticsChoices">Analytics choices</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="privacy-note">Privacy: student accounts, applications, bookings and enquiries are stored securely on our server. Passwords are salted and hashed — they are never stored or logged in plain text. Personal data is handled in line with the Kenya Data Protection Act, 2019, and is never shared with third parties. Optional PostHog analytics load only if you accept the analytics prompt; use <em>Analytics choices</em> in the footer to change your mind.</p>
+        <div class="footer-bottom">
+            <p>© 2026 Dominion Impact Training College. All rights reserved.</p>
+            <p class="tagline">KNOWLEDGE IS FREEDOM</p>
+        </div>
+    </footer>
+
+    <!-- Site Search Overlay -->
+    <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Site search">
+        <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Search programmes, campuses, staff, fees..." aria-label="Search this website">
+            <div class="search-results" id="searchResults"></div>
+            <p class="search-empty" id="searchEmpty" hidden>No results found. Try a different keyword.</p>
+            <p style="text-align:center; margin-top:1.5rem;"><button class="btn btn-outline" id="searchCloseBtn">Close (Esc)</button></p>
+        </div>
+    </div>
+
+    <!-- Student Portal Modal -->
+    <div class="portal-overlay" id="portalOverlay" role="dialog" aria-modal="true" aria-labelledby="portalHeading">
+        <div class="portal-container">
+            <div class="portal-header">
+                <h2 id="portalHeading">Student Portal</h2>
+                <button class="portal-close" id="portalCloseBtn" aria-label="Close portal">✕</button>
+            </div>
+            <div class="portal-content">
+                <!-- Login View -->
+                <div class="portal-view active" id="loginView">
+                    <form class="login-form" id="loginForm" novalidate>
+                        <h3 style="text-align: center; margin-bottom: 2rem; color: var(--navy);">Student Login</h3>
+                        <div class="form-group">
+                            <label for="studentId">Student ID</label>
+                            <input type="text" id="studentId" placeholder="e.g., DIT-2026-0001" autocomplete="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+                        </div>
+                        <button type="submit">Login</button>
+                        
+                        <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem;">
+                            <a href="#" id="forgotPasswordLink" style="color: var(--orange); font-weight: 600; text-decoration: none;">Forgot your password?</a>
+                        </p>
+                        <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--gray);">
+                            Enter the student ID and password you chose when creating your account. New here? Create an account below — sign-ups are saved to the database and survive a server restart.
+                        </p>
+                        <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #ddd;">
+                            <p style="color: var(--gray); margin-bottom: 1rem;">Don't have an account?</p>
+                            <button type="button" id="switchToSignup" style="background: var(--orange); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 4px; cursor: pointer; font-weight: 600;">Create Account</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sign Up View -->
+                <div class="portal-view" id="signupView">
+                    <form class="login-form" id="signupForm" novalidate>
+                        <h3 style="text-align: center; margin-bottom: 2rem; color: var(--navy);">Create Student Account</h3>
+                        <div class="form-group">
+                            <label for="signupFirstName">First Name</label>
+                            <input type="text" id="signupFirstName" placeholder="Enter your first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupLastName">Last Name</label>
+                            <input type="text" id="signupLastName" placeholder="Enter your last name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail">Email Address</label>
+                            <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupStudentId">Student ID</label>
+                            <input type="text" id="signupStudentId" placeholder="e.g., DIT-2026-0001" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupProgramme">Programme</label>
+                            <select id="signupProgramme" required>
+                                <option value="">Select your programme</option>
+                                <option value="Theology">Theology</option>
+                                <option value="Business">Business</option>
+                                <option value="Leadership">Leadership</option>
+                                <option value="Technology">Technology</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" placeholder="Create a password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupConfirmPassword">Confirm Password</label>
+                            <input type="password" id="signupConfirmPassword" placeholder="Confirm your password" required>
+                        </div>
+                        <button type="submit" id="signupSubmitBtn">Create Account</button>
+                        <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #ddd;">
+                            <p style="color: var(--gray); margin-bottom: 1rem;">Already have an account?</p>
+                            <button type="button" id="switchToLogin" style="background: var(--navy); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 4px; cursor: pointer; font-weight: 600;">Back to Login</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Forgot Password View -->
+                <div class="portal-view" id="resetView">
+                    <form class="login-form" id="resetForm" novalidate>
+                        <h3 style="text-align: center; margin-bottom: 0.5rem; color: var(--navy);">Reset Password</h3>
+                        <p style="text-align: center; color: var(--gray); font-size: 0.9rem; margin-bottom: 1.5rem;">Enter your Student ID and the email you signed up with, then choose a new password.</p>
+                        <div class="form-group">
+                            <label for="resetStudentId">Student ID</label>
+                            <input type="text" id="resetStudentId" placeholder="e.g., DIT-2026-0001" autocomplete="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="resetEmail">Email Address</label>
+                            <input type="email" id="resetEmail" placeholder="Enter your registered email" autocomplete="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="resetPassword">New Password</label>
+                            <input type="password" id="resetPassword" placeholder="Create a new password" autocomplete="new-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="resetConfirmPassword">Confirm New Password</label>
+                            <input type="password" id="resetConfirmPassword" placeholder="Confirm your new password" autocomplete="new-password" required>
+                        </div>
+                        <button type="submit" id="resetSubmitBtn">Reset Password</button>
+                        <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #ddd;">
+                            <button type="button" id="resetBackToLogin" style="background: var(--navy); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 4px; cursor: pointer; font-weight: 600;">Back to Login</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Dashboard View -->
+                <div class="portal-view" id="dashboardView">
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="color: var(--navy); margin-bottom: 1rem;">Welcome, <span id="studentName">Student</span>!</h3>
+                        <p style="color: var(--gray);">Student ID: <strong id="displayStudentId"></strong></p>
+                    </div>
+
+                    <h4 style="color: var(--navy); margin: 2rem 0 1rem; font-weight: 700;">Personal Information</h4>
+                    <div class="dashboard-grid">
+                        <div class="info-card"><span class="info-label">Full Name</span><div class="value" id="dispName">-</div></div>
+                        <div class="info-card"><span class="info-label">Student ID</span><div class="value" id="dispId">-</div></div>
+                        <div class="info-card"><span class="info-label">Email</span><div class="value" id="dispEmail">-</div></div>
+                        <div class="info-card"><span class="info-label">Phone</span><div class="value" id="dispPhone">-</div></div>
+                    </div>
+
+                    <h4 style="color: var(--navy); margin: 2rem 0 1rem; font-weight: 700;">Enrollment Details</h4>
+                    <div class="dashboard-grid">
+                        <div class="info-card"><span class="info-label">Programme</span><div class="value" id="dispProgramme">-</div></div>
+                        <div class="info-card"><span class="info-label">Level</span><div class="value" id="dispLevel">-</div></div>
+                        <div class="info-card"><span class="info-label">Status</span><div class="value" id="dispStatus">-</div></div>
+                        <div class="info-card"><span class="info-label">Enrollment Date</span><div class="value" id="dispEnrollment">-</div></div>
+                    </div>
+
+                    <h4 style="color: var(--navy); margin: 2rem 0 1rem; font-weight: 700;">Current Grades</h4>
+                    <div style="overflow-x:auto;">
+                        <table class="grades-table">
+                            <thead><tr><th scope="col">Course Code</th><th scope="col">Course Name</th><th scope="col">Grade</th><th scope="col">Percentage</th><th scope="col">Status</th></tr></thead>
+                            <tbody id="gradesTableBody"><tr><td colspan="5" style="text-align: center;">Loading...</td></tr></tbody>
+                        </table>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem; border-bottom: 2px solid #ddd;" role="tablist" aria-label="Portal sections">
+                        <button id="tabExams" role="tab" aria-selected="true" aria-controls="examsTab" class="tab-btn active" style="padding: 1rem; background: none; border: none; font-weight: 600; color: var(--navy); cursor: pointer; border-bottom: 3px solid var(--orange); margin-bottom: -2px;">Exams</button>
+                        <button id="tabHistory" role="tab" aria-selected="false" aria-controls="historyTab" class="tab-btn" style="padding: 1rem; background: none; border: none; font-weight: 600; color: var(--gray); cursor: pointer;">Academic History</button>
+                    </div>
+
+                    <div id="examsTab" role="tabpanel" aria-labelledby="tabExams" style="margin-top: 2rem;">
+                        <h4 style="color: var(--navy); margin-bottom: 1rem; font-weight: 700;">Available &amp; Completed Exams</h4>
+                        <div class="exams-list" id="examsList"><p style="text-align: center; color: var(--gray);">Loading exams...</p></div>
+                    </div>
+
+                    <div id="historyTab" role="tabpanel" aria-labelledby="tabHistory" style="margin-top: 2rem; display: none;">
+                        <h4 style="color: var(--navy); margin-bottom: 1rem; font-weight: 700;">Academic History</h4>
+                        <div class="history-timeline" id="historyTimeline"><p style="text-align: center; color: var(--gray);">Loading academic history...</p></div>
+                    </div>
+                </div>
+
+                <!-- Exam Taking View -->
+                <div class="portal-view" id="examView">
+                    <div class="exam-interface">
+                        <div class="exam-info">
+                            <div>
+                                <h4 style="color: var(--navy); margin-bottom: 0.5rem;" id="examTitleTaking">Exam</h4>
+                                <p style="color: var(--gray); font-size: 0.9rem;" id="examCourse">Course</p>
+                            </div>
+                            <div class="exam-timer" id="examTimer" role="timer" aria-live="off">30:00</div>
+                        </div>
+                        <div class="question-nav-dots" id="questionDots" aria-label="Question navigation"></div>
+                        <div id="questionsContainer"></div>
+                        <div class="exam-nav">
+                            <button id="prevBtn" style="display: none;">← Previous</button>
+                            <div style="text-align: center; color: var(--gray);"><span id="questionProgress">Question 1 of 10</span></div>
+                            <button id="nextBtn">Next →</button>
+                            <button class="submit" id="submitBtn" style="display: none;">Submit Exam</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exam Completed View -->
+                <div class="portal-view" id="completedView">
+                    <div style="text-align: center; padding: 2rem;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;" aria-hidden="true">✓</div>
+                        <h3 style="color: var(--navy); font-size: 1.5rem; margin-bottom: 1rem;">Exam Submitted Successfully!</h3>
+                        <p style="color: var(--gray); margin-bottom: 2rem;" id="completionMessage"></p>
+                        <button id="backToDashboardBtn" class="btn btn-primary">Back to Dashboard</button>
+                    </div>
+                </div>
+            </div>
+            <div class="portal-footer">
+                <button class="logout-btn" id="logoutBtn" style="display: none;">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <!-- Visitor Booking Modal -->
+    <div class="visitor-modal-overlay" id="visitorBookingModal">
+        <div class="visitor-modal-content">
+            <div class="visitor-modal-header">
+                <h2>Book Your Seat</h2>
+                <button class="visitor-modal-close" onclick="closeVisitorBooking()">✕</button>
+            </div>
+            
+            <form id="visitorBookingForm" onsubmit="submitVisitorBooking(event)">
+                <div class="visitor-form-row">
+                    <div class="visitor-form-group">
+                        <label for="visitorFirstName">First Name *</label>
+                        <input type="text" id="visitorFirstName" placeholder="Enter your first name" required>
+                        <div class="visitor-form-error" id="visitorFirstName-error"></div>
+                    </div>
+                    <div class="visitor-form-group">
+                        <label for="visitorLastName">Last Name *</label>
+                        <input type="text" id="visitorLastName" placeholder="Enter your last name" required>
+                        <div class="visitor-form-error" id="visitorLastName-error"></div>
+                    </div>
+                </div>
+
+                <div class="visitor-form-row">
+                    <div class="visitor-form-group">
+                        <label for="visitorEmail">Email Address *</label>
+                        <input type="email" id="visitorEmail" placeholder="your@email.com" required>
+                        <div class="visitor-form-error" id="visitorEmail-error"></div>
+                    </div>
+                    <div class="visitor-form-group">
+                        <label for="visitorPhone">Phone Number *</label>
+                        <input type="tel" id="visitorPhone" placeholder="+254712345678" required>
+                        <div class="visitor-form-error" id="visitorPhone-error"></div>
+                    </div>
+                </div>
+
+                <div class="visitor-form-row">
+                    <div class="visitor-form-group">
+                        <label for="visitorCountry">Country *</label>
+                        <input type="text" id="visitorCountry" placeholder="e.g., Kenya" required>
+                        <div class="visitor-form-error" id="visitorCountry-error"></div>
+                    </div>
+                    <div class="visitor-form-group">
+                        <label for="visitorNumberOfSeats">Number of Seats *</label>
+                        <select id="visitorNumberOfSeats" required>
+                            <option value="">Select number of seats</option>
+                            <option value="1">1 Seat</option>
+                            <option value="2">2 Seats</option>
+                            <option value="3">3 Seats</option>
+                            <option value="4">4 Seats</option>
+                            <option value="5">5 Seats</option>
+                        </select>
+                        <div class="visitor-form-error" id="visitorNumberOfSeats-error"></div>
+                    </div>
+                </div>
+
+                <div class="visitor-form-group">
+                    <label for="visitorEventName">Event Name</label>
+                    <input type="text" id="visitorEventName" placeholder="Event will appear here" readonly style="background: #f5f5f5; color: #666;">
+                </div>
+
+                <div class="visitor-form-group">
+                    <label for="visitorCompany">Organization/Company (Optional)</label>
+                    <input type="text" id="visitorCompany" placeholder="Your company name">
+                </div>
+
+                <div class="visitor-form-group">
+                    <label for="visitorSpecialRequests">Special Requests (Optional)</label>
+                    <textarea id="visitorSpecialRequests" placeholder="Any dietary restrictions, accessibility needs, or other requirements..."></textarea>
+                </div>
+
+                <div class="visitor-form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 400; cursor: pointer;">
+                        <input type="checkbox" id="visitorAgreeTerms" required>
+                        <span>I agree to receive event updates and communications</span>
+                    </label>
+                    <div class="visitor-form-error" id="visitorAgreeTerms-error"></div>
+                </div>
+
+                <button type="submit" class="visitor-form-submit">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application Modal -->
+    <div id="applicationModal" class="modal-overlay">
+        <div class="modal-content" style="position: relative;">
+            <button class="modal-close" onclick="closeApplicationModal()">✕</button>
+            
+            <!-- Form View -->
+            <div id="formView" class="form-view">
+                <div class="modal-header">
+                    <h2>Apply to DITC</h2>
+                    <p>Join our community of learners. Fill out the form below to get started.</p>
+                </div>
+                
+                <form id="applicationForm" onsubmit="submitApplication(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                            <div class="form-error" id="firstName-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                            <div class="form-error" id="lastName-error"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="form-error" id="email-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+256... or 0...">
+                        <div class="form-error" id="phone-error"></div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="country">Country *</label>
+                            <select id="country" name="country" required>
+                                <option value="">Select Country</option>
+                                <option value="Uganda">Uganda</option>
+                                <option value="Kenya">Kenya</option>
+                                <option value="Rwanda">Rwanda</option>
+                                <option value="Tanzania">Tanzania</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <div class="form-error" id="country-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="programme">Programme of Interest *</label>
+                            <select id="programme" name="programme" required>
+                                <option value="">Select Programme</option>
+                                <option value="Theology">Theology & Divinity</option>
+                                <option value="Business">Business & Entrepreneurship</option>
+                                <option value="Leadership">Leadership & Management</option>
+                                <option value="Technology">Technology & ICT</option>
+                                <option value="General">General Education</option>
+                            </select>
+                            <div class="form-error" id="programme-error"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Tell us about yourself</label>
+                        <textarea id="message" name="message" placeholder="Share your educational background and goals..."></textarea>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 2rem;">
+                        <label style="display: flex; align-items: center; font-weight: 500;">
+                            <input type="checkbox" id="terms" name="terms" required style="width: auto; margin-right: 0.75rem; cursor: pointer;">
+                            I agree to the Terms & Conditions *
+                        </label>
+                        <div class="form-error" id="terms-error"></div>
+                    </div>
+                    
+                    <button type="submit" class="form-submit">Submit Application</button>
+                </form>
+            </div>
+            
+            <!-- Success View -->
+            <div id="successView" class="success-view">
+                <div class="success-icon">✓</div>
+                <h3>Application Submitted!</h3>
+                <p>Thank you for applying to DITC. We've received your application and will review it shortly. You'll receive a confirmation email at <strong id="confirmEmail"></strong>.</p>
+                <p style="font-size: 0.9rem; color: var(--gray);">We typically respond within 2-3 business days.</p>
+                <button class="close-modal-btn" onclick="closeApplicationModal()" style="margin-top: 1.5rem;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    
+
+
+    <!-- Analytics consent (PostHog). Only rendered when the server has
+         POSTHOG_API_KEY; analytics.js keeps the SDK switched off until a
+         visitor accepts here, and declining keeps it off. -->
+    
+    <div class="consent-banner" id="analyticsConsent" role="region" aria-label="Analytics consent" hidden>
+        <p><strong>Help us improve this site.</strong> We would like to use privacy-friendly product analytics (PostHog) to see which pages and forms visitors use. Nothing is sent unless you allow it.</p>
+        <div class="consent-actions">
+            <button type="button" id="analyticsAccept" class="consent-accept">Allow analytics</button>
+            <button type="button" id="analyticsDecline" class="consent-decline">No thanks</button>
+        </div>
+    </div>
+    <script src="/static/js/vendor/posthog-js.js" defer></script>
+    <script src="/static/js/analytics.js"
+            data-posthog-api-key="phc_verification_key"
+            data-posthog-host="http://127.0.0.1:5099" defer></script>
+    
+    <script src="/static/js/site.js"></script>
+    <script src="/static/js/portal.js"></script>
+    
+</body></html>

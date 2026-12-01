@@ -1,0 +1,295 @@
+
+== health ==
+  PASS  health endpoint 200
+
+== homepage ==
+  PASS  homepage 200
+  PASS  homepage renders nav
+  PASS  template uses static css
+  PASS  portal markup present
+  PASS  signup view present
+  PASS  tuition section exists
+  PASS  no leaked answer key in HTML
+  PASS  header Apply Now button present
+  PASS  mobile drawer has Apply Now
+  PASS  student reset view present
+  PASS  student forgot-password link present
+
+== auth guards ==
+  PASS  profile 401 when logged out
+  PASS  exams 401 when logged out
+  PASS  questions 401 when logged out
+
+== signup validation ==
+  PASS  signup rejects missing fields
+  PASS  signup rejects bad email
+  PASS  signup rejects short password
+  PASS  signup rejects mismatched passwords
+
+== signup ==
+  PASS  signup returns 201
+  PASS  signup returns a token
+  PASS  signup returns student object
+  PASS  duplicate student_id -> 409
+  PASS  duplicate email -> 409
+
+== login + one-time code ==
+  PASS  wrong password -> 401
+  PASS  unknown id -> 401
+  PASS  login by email asks for a code
+  PASS  login by phone asks for an SMS code
+  PASS  password alone never returns a session token
+  PASS  login sends a code to the account email
+  PASS  destination is masked in the response
+  PASS  verify-otp rejects an empty body
+  PASS  wrong code -> 401
+  PASS  correct code -> 200 + token
+  PASS  code cannot be used twice
+  PASS  demo account removed -> 401
+  PASS  second signup 201
+
+== authenticated reads ==
+  PASS  profile 200 with token
+  PASS  profile returns name
+  PASS  profile returns enrolled programme
+  PASS  new student has no grades
+  PASS  new student has 'Account Created' history
+  PASS  second student has no grades
+  PASS  exams list 200
+  PASS  exam list hides answer key
+  PASS  an available exam with questions exists
+
+== exam flow ==
+  PASS  questions 200
+  PASS  questions returned
+  PASS  answer key NOT sent to client
+  PASS  exam submit 200
+  PASS  server graded the exam
+  PASS  submission reports total=10
+         -> score 1/10 = 10%
+  PASS  second submit blocked -> 409
+  PASS  exam now marked completed with score
+  PASS  other student can still open the exam
+
+== public forms ==
+  PASS  contact message 201
+  PASS  contact rejects bad email
+  PASS  application 201
+  PASS  application returns id + status
+  PASS  application rejects missing terms
+  PASS  event booking 201
+  PASS  booking rejects seats out of range
+
+== logout ==
+  PASS  logout 200
+  PASS  token rejected after logout
+
+== student password reset ==
+  PASS  reset rejects missing fields
+  PASS  reset rejects short password
+  PASS  reset rejects mismatched passwords
+  PASS  reset rejects unknown student -> 401
+  PASS  reset with correct identity 200
+  PASS  old password rejected after reset
+  PASS  new password signs in after the code
+
+== admin console ==
+  PASS  admin page 200
+  PASS  admin page has staff login form
+  PASS  admin page has forgot-password link
+  PASS  admin page has staff reset view
+  PASS  admin page is noindex
+  PASS  admin exams 401 without token
+  PASS  bogus staff login -> 401
+  PASS  staff login works
+  PASS  staff login returns staff object
+  PASS  admin me returns role
+  PASS  student token rejected by admin API
+
+== admin exam CRUD ==
+  PASS  create exam 201
+  PASS  create exam returns id
+  PASS  create rejects empty title
+  PASS  create rejects bad status
+  PASS  create rejects bad date
+  PASS  add question 201
+  PASS  add second question 201
+  PASS  question rejects duplicate options
+  PASS  question rejects out-of-range answer
+  PASS  admin sees questions with answer key
+  PASS  dashboard shows new exam with stats
+  PASS  update exam 200
+  PASS  update rejects absurd duration
+  PASS  student list includes admin-created exam
+  PASS  student exam list hides answer key
+  PASS  student opens admin-created exam (2 questions)
+  PASS  answer key NOT sent to student
+  PASS  status flipped to available
+  PASS  student graded 100% against staff answer key
+  PASS  update question 200
+  PASS  edited question keeps new answer key
+  PASS  delete question 200
+  PASS  question count drops to 1
+  PASS  delete exam without id rejected
+  PASS  delete exam 200
+  PASS  deleted exam 404 for staff
+  PASS  deleted exam 404 for students
+  PASS  deleted exam gone from student list
+
+== staff: students & student IDs ==
+  PASS  student register 200 for staff
+  PASS  student token rejected by student register
+  PASS  staff creates a student
+  PASS  staff-created student gets an initial password
+  PASS  duplicate Student ID -> 409
+  PASS  student without programme rejected
+  PASS  created student appears in register
+  PASS  issue Student ID 200
+  PASS  staff edits a student
+  PASS  invalid level rejected
+
+== staff: attendance ==
+  PASS  attendance roster 200
+  PASS  roster includes the new student
+  PASS  attendance requires a course
+  PASS  save attendance 200
+  PASS  saved attendance appears on the roster
+  PASS  invalid attendance status rejected
+  PASS  attendance summary groups by course
+
+== staff: marks & reports ==
+  PASS  record a mark
+  PASS  duplicate course mark -> 409
+  PASS  mark above 100 rejected
+  PASS  edit a mark recomputes grade
+  PASS  staff can still override the letter
+  PASS  mark follows the percentage once the override is cleared
+  PASS  student marks list
+
+== staff: fees & payments ==
+  PASS  create an invoice
+  PASS  record a payment
+  PASS  overpayment rejected
+  PASS  fee ledger totals the balance
+  PASS  waive an invoice
+  PASS  invoice can be made payable again
+
+== staff: report card payload & ID re-issue ==
+  PASS  report card payload 200
+  PASS  report carries marks, attendance and fees
+  PASS  Student ID can be re-issued
+  PASS  old Student ID is gone
+  PASS  marks and fees follow the new ID
+  PASS  no orphaned marks under the old ID
+
+== staff: admissions ==
+  PASS  public application accepted
+  PASS  staff sees applications
+  PASS  application status can be advanced
+  PASS  application enrols into a student
+  PASS  second enrolment refused -> 409
+  PASS  enrolled student signs in with the initial password
+
+== staff: delete student cascades ==
+  PASS  delete student 200
+  PASS  deleted student gone
+  PASS  delete enrolled applicant 200
+  PASS  deleting the student unlinks the application
+  PASS  applicant can be re-enrolled after deletion
+  PASS  re-enrolled student cleaned up
+  PASS  staff logout 200
+  PASS  staff token rejected after logout
+
+== staff password reset ==
+  PASS  staff reset rejects missing fields
+  PASS  staff reset rejects short password
+  PASS  staff reset rejects mismatch
+  PASS  staff reset rejects unknown identity -> 401
+  PASS  staff reset rejects wrong name -> 401
+  PASS  staff reset with correct identity 200
+  PASS  old staff password rejected after reset
+  PASS  new staff password signs in
+  PASS  staff can log out after reset
+  PASS  staff password restored for re-runs
+  PASS  restored staff password signs in
+  PASS  final staff logout 200
+
+== news & events ==
+  PASS  public news list 200
+  PASS  news items carry title/body/created_at
+  PASS  public events list 200
+  PASS  events carry title/event_date/description
+  PASS  anonymous cannot create news -> 401
+  PASS  anonymous cannot create event -> 401
+  PASS  staff login for content section
+  PASS  staff creates news 201
+  PASS  new item appears on public news feed
+  PASS  public news never exposes status internals as drafts
+  PASS  news without title rejected 400
+  PASS  news without body rejected 400
+  PASS  news rejects unknown status 400
+  PASS  event without date rejected 400
+  PASS  event rejects malformed date 400
+  PASS  bogus staff token rejected 401
+  PASS  staff can save a draft 201
+  PASS  draft is NOT on the public feed
+  PASS  publishing the draft 200
+  PASS  published item now public
+  PASS  staff edits news 200
+  PASS  edit visible publicly
+  PASS  staff creates event 201
+  PASS  event appears on public events feed
+  PASS  homepage events grid wired for JS
+  PASS  homepage has no hardcoded demo event cards
+  PASS  homepage news section present
+  PASS  events grid clears itself when nothing is published
+  PASS  public content refetches after admin edits
+  PASS  delete news 200
+  PASS  deleting same news again 404
+  PASS  delete event 200
+  PASS  delete draft 200
+  PASS  news count restored
+  PASS  events count restored
+  PASS  staff logs out of content section
+
+== roles & permissions ==
+  PASS  administrator signs in for RBAC checks
+  PASS  me returns the role's permissions
+  PASS  legacy 'exams admin' role maps to administrator
+  PASS  finance officer can sign in
+  PASS  finance role arrives with only its permissions
+  PASS  finance officer opens fees
+  PASS  finance officer opens the dashboard
+  PASS  finance officer can look up students
+  PASS  finance officer cannot admit students (403)
+  PASS  403 names the missing permission
+  PASS  finance officer blocked from exams (403)
+  PASS  finance officer blocked from courses (403)
+
+== courses ==
+  PASS  course register 200
+  PASS  course register lists staff for the lecturer picker
+  PASS  create course 201
+  PASS  course keeps lecturer, credits and code
+  PASS  duplicate course code 409
+  PASS  invalid course code 400
+  PASS  course without a title 400
+  PASS  unknown lecturer 400
+  PASS  edit course 200
+  PASS  delete refused while an exam references the course (409)
+  PASS  delete unused course 200
+  PASS  deleting the same course again 404
+
+== google sign-in ==
+  PASS  portal has Google sign-in button
+  PASS  portal has Google error slot
+  PASS  GSI script loaded
+  PASS  client id injected for GSI
+  PASS  google rejects missing credential 400
+  PASS  google rejects forged credential (401/503)
+  PASS  google failure message is generic
+  PASS  unconfigured google -> 503
+
+============================================================
+PASSED: 240   FAILED: 0
+============================================================

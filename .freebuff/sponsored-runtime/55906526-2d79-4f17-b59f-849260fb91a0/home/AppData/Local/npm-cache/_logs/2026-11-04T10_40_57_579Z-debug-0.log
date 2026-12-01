@@ -1,0 +1,148 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.19.0
+2 info using node@v24.21.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\BIGGS\Desktop\ditc new\.npmrc
+5 silly config load:file:C:\Users\BIGGS\Desktop\ditc new\.freebuff\sponsored-runtime\***\home\.npmrc
+6 silly config load:file:C:\Users\BIGGS\Desktop\ditc new\.freebuff\sponsored-runtime\***\home\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install posthog-js@1.445.3
+8 verbose argv "install" "--ignore-scripts" "--save-exact" "posthog-js@1.445.3"
+9 verbose logfile logs-max:10 dir:C:\Users\BIGGS\Desktop\ditc new\.freebuff\sponsored-runtime\***\home\AppData\Local\npm-cache\_logs\2026-11-04T10_40_57_579Z-
+10 verbose logfile C:\Users\BIGGS\Desktop\ditc new\.freebuff\sponsored-runtime\***\home\AppData\Local\npm-cache\_logs\2026-11-04T10_40_57_579Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly install-scripts no package.json at prefix Could not read package.json: Error: ENOENT: no such file or directory, open 'C:\Users\BIGGS\Desktop\ditc new\package.json'
+13 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+14 silly idealTree buildDeps
+15 silly fetch manifest posthog-js@1.445.3
+16 silly packumentCache full:https://registry.npmjs.org/posthog-js cache-miss
+17 http fetch GET 200 https://registry.npmjs.org/npm 3960ms
+18 http fetch GET 200 https://registry.npmjs.org/posthog-js 7048ms (cache miss)
+19 silly packumentCache full:https://registry.npmjs.org/posthog-js set size:undefined disposed:false
+20 silly fetch manifest @types/react@>=16.8.0
+21 silly packumentCache full:https://registry.npmjs.org/@types%2freact cache-miss
+22 http fetch GET 200 https://registry.npmjs.org/@types%2freact 2599ms (cache miss)
+23 silly packumentCache full:https://registry.npmjs.org/@types%2freact set size:undefined disposed:false
+24 silly fetch manifest react@>=16.8.0
+25 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+26 http fetch GET 200 https://registry.npmjs.org/react 10108ms (cache miss)
+27 silly packumentCache full:https://registry.npmjs.org/react set size:undefined disposed:false
+28 silly placeDep ROOT posthog-js@1.445.3 OK for:  want: 1.445.3
+29 silly fetch manifest fflate@^0.4.8
+30 silly packumentCache full:https://registry.npmjs.org/fflate cache-miss
+31 silly fetch manifest preact@^10.29.3
+32 silly packumentCache full:https://registry.npmjs.org/preact cache-miss
+33 silly fetch manifest core-js@^3.49.0
+34 silly packumentCache full:https://registry.npmjs.org/core-js cache-miss
+35 http fetch GET 200 https://registry.npmjs.org/fflate 1702ms (cache miss)
+36 silly packumentCache full:https://registry.npmjs.org/fflate set size:undefined disposed:false
+37 silly fetch manifest dompurify@^3.4.13
+38 silly packumentCache full:https://registry.npmjs.org/dompurify cache-miss
+39 http fetch GET 200 https://registry.npmjs.org/preact 1976ms (cache miss)
+40 silly packumentCache full:https://registry.npmjs.org/preact set size:undefined disposed:false
+41 silly fetch manifest web-vitals@^6.2.1
+42 silly packumentCache full:https://registry.npmjs.org/web-vitals cache-miss
+43 http fetch GET 200 https://registry.npmjs.org/dompurify 1671ms (cache miss)
+44 silly packumentCache full:https://registry.npmjs.org/dompurify set size:undefined disposed:false
+45 silly fetch manifest @posthog/core@^1.63.1
+46 silly packumentCache full:https://registry.npmjs.org/@posthog%2fcore cache-miss
+47 http fetch GET 200 https://registry.npmjs.org/web-vitals 1799ms (cache miss)
+48 silly packumentCache full:https://registry.npmjs.org/web-vitals set size:undefined disposed:false
+49 silly fetch manifest @posthog/types@^1.419.0
+50 silly packumentCache full:https://registry.npmjs.org/@posthog%2ftypes cache-miss
+51 http fetch GET 200 https://registry.npmjs.org/@posthog%2fcore 1140ms (cache miss)
+52 silly packumentCache full:https://registry.npmjs.org/@posthog%2fcore set size:undefined disposed:false
+53 silly fetch manifest web-vitals-soft-navs@npm:web-vitals@6.2.1
+54 silly packumentCache full:https://registry.npmjs.org/web-vitals cache-miss
+55 http cache https://registry.npmjs.org/web-vitals 131ms (cache hit)
+56 silly packumentCache full:https://registry.npmjs.org/web-vitals set size:662255 disposed:false
+57 silly fetch manifest @posthog/browser-common@^0.10.5
+58 silly packumentCache full:https://registry.npmjs.org/@posthog%2fbrowser-common cache-miss
+59 http fetch GET 200 https://registry.npmjs.org/@posthog%2ftypes 1291ms (cache miss)
+60 silly packumentCache full:https://registry.npmjs.org/@posthog%2ftypes set size:undefined disposed:false
+61 silly fetch manifest query-selector-shadow-dom@^1.0.1
+62 silly packumentCache full:https://registry.npmjs.org/query-selector-shadow-dom cache-miss
+63 http fetch GET 200 https://registry.npmjs.org/@posthog%2fbrowser-common 984ms (cache miss)
+64 silly packumentCache full:https://registry.npmjs.org/@posthog%2fbrowser-common set size:undefined disposed:false
+65 http fetch GET 200 https://registry.npmjs.org/query-selector-shadow-dom 907ms (cache miss)
+66 silly packumentCache full:https://registry.npmjs.org/query-selector-shadow-dom set size:undefined disposed:false
+67 http fetch GET 200 https://registry.npmjs.org/core-js 6604ms (cache miss)
+68 silly packumentCache full:https://registry.npmjs.org/core-js set size:undefined disposed:false
+69 silly fetch manifest preact-render-to-string@>=5
+70 silly packumentCache full:https://registry.npmjs.org/preact-render-to-string cache-miss
+71 http fetch GET 200 https://registry.npmjs.org/preact-render-to-string 1636ms (cache miss)
+72 silly packumentCache full:https://registry.npmjs.org/preact-render-to-string set size:undefined disposed:false
+73 silly placeDep ROOT @posthog/browser-common@0.10.5 OK for: posthog-js@1.445.3 want: ^0.10.5
+74 silly placeDep ROOT @posthog/core@1.63.1 OK for: posthog-js@1.445.3 want: ^1.63.1
+75 silly placeDep ROOT @posthog/types@1.419.0 OK for: posthog-js@1.445.3 want: ^1.419.0
+76 silly placeDep ROOT core-js@3.51.0 OK for: posthog-js@1.445.3 want: ^3.49.0
+77 silly placeDep ROOT dompurify@3.4.17 OK for: posthog-js@1.445.3 want: ^3.4.13
+78 silly placeDep ROOT fflate@0.4.9 OK for: posthog-js@1.445.3 want: ^0.4.8
+79 silly placeDep ROOT preact@10.29.8 OK for: posthog-js@1.445.3 want: ^10.29.3
+80 silly placeDep ROOT query-selector-shadow-dom@1.0.1 OK for: posthog-js@1.445.3 want: ^1.0.1
+81 silly placeDep ROOT web-vitals@6.2.3 OK for: posthog-js@1.445.3 want: ^6.2.1
+82 silly placeDep ROOT web-vitals-soft-navs@6.2.1 OK for: posthog-js@1.445.3 want: npm:web-vitals@6.2.1
+83 silly fetch manifest @types/trusted-types@^2.0.7
+84 silly packumentCache full:https://registry.npmjs.org/@types%2ftrusted-types cache-miss
+85 http fetch GET 200 https://registry.npmjs.org/@types%2ftrusted-types 682ms (cache miss)
+86 silly packumentCache full:https://registry.npmjs.org/@types%2ftrusted-types set size:undefined disposed:false
+87 silly placeDep ROOT @types/trusted-types@2.0.7 OK for: dompurify@3.4.17 want: ^2.0.7
+88 silly reify moves {}
+89 http cache @types/trusted-types@https://registry.npmjs.org/@types/trusted-types/-/trusted-types-2.0.7.tgz 0ms (cache hit)
+90 http cache web-vitals-soft-navs@https://registry.npmjs.org/web-vitals/-/web-vitals-6.2.1.tgz 0ms (cache hit)
+91 http cache web-vitals@https://registry.npmjs.org/web-vitals/-/web-vitals-6.2.3.tgz 0ms (cache hit)
+92 http cache fflate@https://registry.npmjs.org/fflate/-/fflate-0.4.9.tgz 0ms (cache hit)
+93 http cache preact@https://registry.npmjs.org/preact/-/preact-10.29.8.tgz 0ms (cache hit)
+94 http cache @posthog/core@https://registry.npmjs.org/@posthog/core/-/core-1.63.1.tgz 1ms (cache hit)
+95 http cache @posthog/browser-common@https://registry.npmjs.org/@posthog/browser-common/-/browser-common-0.10.5.tgz 0ms (cache hit)
+96 http cache query-selector-shadow-dom@https://registry.npmjs.org/query-selector-shadow-dom/-/query-selector-shadow-dom-1.0.1.tgz 0ms (cache hit)
+97 http cache @posthog/types@https://registry.npmjs.org/@posthog/types/-/types-1.419.0.tgz 0ms (cache hit)
+98 silly tarball no local data for @types/trusted-types@https://registry.npmjs.org/@types/trusted-types/-/trusted-types-2.0.7.tgz. Extracting by manifest.
+99 http cache core-js@https://registry.npmjs.org/core-js/-/core-js-3.51.0.tgz 0ms (cache hit)
+100 silly tarball no local data for web-vitals-soft-navs@https://registry.npmjs.org/web-vitals/-/web-vitals-6.2.1.tgz. Extracting by manifest.
+101 silly tarball no local data for web-vitals@https://registry.npmjs.org/web-vitals/-/web-vitals-6.2.3.tgz. Extracting by manifest.
+102 silly tarball no local data for fflate@https://registry.npmjs.org/fflate/-/fflate-0.4.9.tgz. Extracting by manifest.
+103 silly tarball no local data for preact@https://registry.npmjs.org/preact/-/preact-10.29.8.tgz. Extracting by manifest.
+104 silly tarball no local data for @posthog/core@https://registry.npmjs.org/@posthog/core/-/core-1.63.1.tgz. Extracting by manifest.
+105 silly tarball no local data for @posthog/browser-common@https://registry.npmjs.org/@posthog/browser-common/-/browser-common-0.10.5.tgz. Extracting by manifest.
+106 silly tarball no local data for query-selector-shadow-dom@https://registry.npmjs.org/query-selector-shadow-dom/-/query-selector-shadow-dom-1.0.1.tgz. Extracting by manifest.
+107 silly tarball no local data for @posthog/types@https://registry.npmjs.org/@posthog/types/-/types-1.419.0.tgz. Extracting by manifest.
+108 http cache dompurify@https://registry.npmjs.org/dompurify/-/dompurify-3.4.17.tgz 4ms (cache hit)
+109 http cache posthog-js@https://registry.npmjs.org/posthog-js/-/posthog-js-1.445.3.tgz 0ms (cache hit)
+110 silly tarball no local data for core-js@https://registry.npmjs.org/core-js/-/core-js-3.51.0.tgz. Extracting by manifest.
+111 silly tarball no local data for dompurify@https://registry.npmjs.org/dompurify/-/dompurify-3.4.17.tgz. Extracting by manifest.
+112 silly tarball no local data for posthog-js@https://registry.npmjs.org/posthog-js/-/posthog-js-1.445.3.tgz. Extracting by manifest.
+113 http fetch GET 200 https://registry.npmjs.org/@types/trusted-types/-/trusted-types-2.0.7.tgz 778ms (cache miss)
+114 http fetch GET 200 https://registry.npmjs.org/fflate/-/fflate-0.4.9.tgz 11818ms (cache miss)
+115 http fetch GET 200 https://registry.npmjs.org/query-selector-shadow-dom/-/query-selector-shadow-dom-1.0.1.tgz 16662ms (cache miss)
+116 http fetch GET 200 https://registry.npmjs.org/dompurify/-/dompurify-3.4.17.tgz 21941ms (cache miss)
+117 http fetch GET 200 https://registry.npmjs.org/@posthog/types/-/types-1.419.0.tgz 26628ms (cache miss)
+118 http fetch GET 200 https://registry.npmjs.org/preact/-/preact-10.29.8.tgz 32820ms (cache miss)
+119 http fetch GET 200 https://registry.npmjs.org/web-vitals/-/web-vitals-6.2.3.tgz 35373ms (cache miss)
+120 http fetch GET 200 https://registry.npmjs.org/web-vitals/-/web-vitals-6.2.1.tgz 37240ms (cache miss)
+121 http fetch GET 200 https://registry.npmjs.org/@posthog/browser-common/-/browser-common-0.10.5.tgz 40087ms (cache miss)
+122 http fetch GET 200 https://registry.npmjs.org/@posthog/core/-/core-1.63.1.tgz 46105ms (cache miss)
+123 http fetch GET 200 https://registry.npmjs.org/posthog-js/-/posthog-js-1.445.3.tgz 106114ms (cache miss)
+124 http fetch GET 200 https://registry.npmjs.org/core-js/-/core-js-3.51.0.tgz 110448ms (cache miss)
+125 silly ADD node_modules/@types/trusted-types
+126 silly ADD node_modules/web-vitals-soft-navs
+127 silly ADD node_modules/web-vitals
+128 silly ADD node_modules/query-selector-shadow-dom
+129 silly ADD node_modules/preact
+130 silly ADD node_modules/fflate
+131 silly ADD node_modules/dompurify
+132 silly ADD node_modules/core-js
+133 silly ADD node_modules/@posthog/types
+134 silly ADD node_modules/@posthog/core
+135 silly ADD node_modules/@posthog/browser-common
+136 silly ADD node_modules/posthog-js
+137 verbose cwd C:\Users\BIGGS\Desktop\ditc new
+138 verbose os Windows_NT 10.0.26200
+139 verbose node v24.21.0
+140 verbose npm  v11.19.0
+141 notice
+141 notice New major version of npm available! 11.19.0 -> 12.2.1
+141 notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+141 notice To update run: npm install -g npm@12.2.1
+141 notice  { force: true, Symbol(proc-log.meta): true }
+142 verbose exit 0
+143 info ok
